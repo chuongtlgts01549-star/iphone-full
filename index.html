@@ -1,0 +1,1465 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>iPhone 15 Pro</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --accent:#007aff;--green:#34c759;--red:#ff3b30;--orange:#ff9500;
+  --purple:#5856d6;--pink:#ff2d55;--yellow:#ffd60a;
+  --bg-dark:#000;--bg-card:#1c1c1e;--bg-card2:#2c2c2e;
+  --text:#fff;--text2:rgba(255,255,255,.6);--text3:rgba(255,255,255,.3);
+  --sep:rgba(255,255,255,.1);
+  --radius:16px;
+  --brightness:100%;--saturation:100%;
+}
+body{min-height:100vh;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at 30% 20%,#1a1a2e,#0f0f1a 50%,#07070f);font-family:'Inter',-apple-system,sans-serif;overflow:hidden;}
+button{cursor:pointer;font-family:inherit;border:none;background:none;}
+input,textarea,select{font-family:inherit;}
+::-webkit-scrollbar{display:none;}
+
+/* PHONE */
+.phone{width:393px;height:852px;background:#1a1a1a;border-radius:54px;position:relative;box-shadow:0 0 0 1px #3a3a3a,0 0 0 3px #4a4a4a,0 40px 120px rgba(0,0,0,.8),inset 0 0 0 1px rgba(255,255,255,.06);overflow:hidden;}
+.phone::before{content:'';position:absolute;inset:-2px;border-radius:56px;background:linear-gradient(135deg,#8a8a8a,#5a5a5a 30%,#8a8a8a 50%,#4a4a4a 70%,#9a9a9a);z-index:-1;}
+.btn-vol-up{position:absolute;left:-3px;top:180px;width:3px;height:60px;background:#666;border-radius:2px 0 0 2px;}
+.btn-vol-dn{position:absolute;left:-3px;top:255px;width:3px;height:60px;background:#666;border-radius:2px 0 0 2px;}
+.btn-sil{position:absolute;left:-3px;top:130px;width:3px;height:36px;background:#666;border-radius:2px 0 0 2px;}
+.btn-pw{position:absolute;right:-3px;top:200px;width:3px;height:80px;background:#666;border-radius:0 2px 2px 0;}
+.screen{position:absolute;inset:12px;border-radius:44px;overflow:hidden;background:#000;filter:brightness(var(--brightness)) saturate(var(--saturation));}
+
+/* ISLAND */
+.island{position:absolute;top:14px;left:50%;transform:translateX(-50%);width:126px;height:37px;background:#000;border-radius:20px;z-index:200;display:flex;align-items:center;justify-content:center;gap:8px;transition:all .4s cubic-bezier(.34,1.56,.64,1);}
+.island-cam{width:12px;height:12px;border-radius:50%;background:#111;border:1px solid #222;}
+.island-cam::after{content:'';position:absolute;inset:3px;border-radius:50%;background:#0a0a2a;}
+.island-face{width:8px;height:8px;border-radius:50%;background:#1e3a5f;border:1px solid #2a5a8a;}
+
+/* STATUS BAR */
+.sb{position:absolute;top:0;left:0;right:0;height:59px;z-index:150;display:flex;align-items:flex-end;justify-content:space-between;padding:0 24px 10px;color:#fff;pointer-events:none;}
+.sb-time{font-size:17px;font-weight:700;letter-spacing:-.3px;}
+.sb-right{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:600;}
+.sig{display:flex;align-items:flex-end;gap:1.5px;}
+.sig span{background:#fff;border-radius:1px;width:3.5px;}
+.sig span:nth-child(1){height:5px;}
+.sig span:nth-child(2){height:8px;}
+.sig span:nth-child(3){height:11px;}
+.sig span:nth-child(4){height:14px;opacity:.4;}
+.bat-wrap{display:flex;align-items:center;gap:2px;}
+.bat-body{width:26px;height:13px;border:1.5px solid rgba(255,255,255,.7);border-radius:3px;padding:1.5px;position:relative;}
+.bat-fill{height:100%;border-radius:1px;background:var(--green);transition:width .5s;}
+.bat-fill.low{background:var(--red);}
+.bat-fill.mid{background:var(--orange);}
+.bat-tip{width:2px;height:5px;background:rgba(255,255,255,.7);border-radius:0 1px 1px 0;}
+
+/* WALLPAPER */
+.wp{position:absolute;inset:0;z-index:0;transition:all .5s;}
+.wp-aurora{background:linear-gradient(160deg,#0f0c29,#302b63,#24243e);}
+.wp-sunset{background:linear-gradient(160deg,#fc5c7d,#6a3093);}
+.wp-ocean{background:linear-gradient(160deg,#005c97,#363795);}
+.wp-neon{background:linear-gradient(160deg,#1a1a2e,#16213e,#0f3460,#e94560);}
+.wp-forest{background:linear-gradient(160deg,#134e5e,#71b280);}
+.wp-fire{background:linear-gradient(160deg,#c94b4b,#4b134f);}
+.wp-mint{background:linear-gradient(160deg,#00b09b,#96c93d);}
+
+/* LOCK SCREEN */
+#ls{position:absolute;inset:0;z-index:50;}
+#ls.gone{transform:translateY(-100%);transition:transform .5s cubic-bezier(.77,0,.18,1);}
+.ls-overlay{position:absolute;inset:0;background:rgba(0,0,0,.2);}
+.ls-clock{position:absolute;top:120px;width:100%;text-align:center;color:#fff;}
+.ls-h{font-size:90px;font-weight:200;letter-spacing:-4px;line-height:1;}
+.ls-d{font-size:18px;font-weight:400;opacity:.9;margin-top:6px;}
+.ls-notifs{position:absolute;top:310px;width:88%;left:6%;display:flex;flex-direction:column;gap:8px;}
+.ls-notif{background:rgba(30,30,30,.75);backdrop-filter:blur(20px);border-radius:16px;padding:12px 14px;display:flex;align-items:flex-start;gap:10px;}
+.ln-ico{width:34px;height:34px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0;}
+.ln-txt{flex:1;}
+.ln-app{font-size:11px;color:rgba(255,255,255,.6);font-weight:500;text-transform:uppercase;letter-spacing:.3px;}
+.ln-msg{font-size:13px;color:#fff;font-weight:400;line-height:1.3;margin-top:2px;}
+.ls-btns{position:absolute;bottom:130px;width:100%;display:flex;justify-content:space-between;padding:0 52px;}
+.ls-btn{width:52px;height:52px;border-radius:50%;background:rgba(255,255,255,.18);backdrop-filter:blur(20px);display:flex;align-items:center;justify-content:center;font-size:22px;border:none;color:#fff;transition:transform .15s;}
+.ls-btn:active{transform:scale(.92);}
+.ls-swipe{position:absolute;bottom:64px;width:100%;text-align:center;color:rgba(255,255,255,.65);font-size:14px;}
+.ls-hi{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);width:130px;height:5px;background:rgba(255,255,255,.35);border-radius:3px;}
+
+/* PASSCODE */
+#pc{position:absolute;inset:0;z-index:60;background:rgba(0,0,0,.85);backdrop-filter:blur(40px);display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:80px;transition:opacity .3s,visibility .3s;}
+#pc.h{opacity:0;visibility:hidden;pointer-events:none;}
+.pc-title{color:#fff;font-size:22px;font-weight:600;margin-bottom:6px;}
+.pc-sub{color:var(--text2);font-size:14px;margin-bottom:36px;}
+.pc-dots{display:flex;gap:18px;margin-bottom:44px;}
+.pc-dot{width:14px;height:14px;border-radius:50%;border:1.5px solid rgba(255,255,255,.5);}
+.pc-dot.on{background:#fff;border-color:#fff;}
+.kp{display:grid;grid-template-columns:repeat(3,80px);gap:12px;}
+.kp-k{width:80px;height:80px;border-radius:50%;background:rgba(255,255,255,.12);color:#fff;font-size:28px;font-weight:300;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:background .1s;}
+.kp-k:active{background:rgba(255,255,255,.28);}
+.kp-sub{font-size:9px;letter-spacing:2px;color:rgba(255,255,255,.5);}
+
+/* HOME */
+#home{position:absolute;inset:0;z-index:30;}
+#home.h{opacity:0;pointer-events:none;}
+.hgrid{position:absolute;top:72px;left:0;right:0;bottom:148px;display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:95px;padding:16px 18px;align-content:start;}
+.aico{display:flex;flex-direction:column;align-items:center;gap:5px;padding:5px 2px;transition:transform .12s;}
+.aico:active{transform:scale(.88);}
+.aim{width:60px;height:60px;border-radius:15px;display:flex;align-items:center;justify-content:center;font-size:28px;box-shadow:0 4px 14px rgba(0,0,0,.4);position:relative;overflow:hidden;}
+.aim::after{content:'';position:absolute;inset:0;background:linear-gradient(145deg,rgba(255,255,255,.2),transparent 50%);border-radius:15px;}
+.abadge{position:absolute;top:-4px;right:-4px;min-width:18px;height:18px;background:var(--red);border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:11px;color:#fff;font-weight:700;padding:0 4px;border:1.5px solid #000;}
+.albl{font-size:11px;color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.6);text-align:center;font-weight:400;}
+.dock{position:absolute;bottom:24px;left:16px;right:16px;height:96px;background:rgba(255,255,255,.18);backdrop-filter:blur(30px);border-radius:28px;display:flex;align-items:center;justify-content:space-around;padding:0 14px;border:1px solid rgba(255,255,255,.12);}
+.hi{position:absolute;bottom:9px;left:50%;transform:translateX(-50%);width:130px;height:5px;background:rgba(255,255,255,.35);border-radius:3px;z-index:200;}
+.pdots{position:absolute;bottom:132px;left:50%;transform:translateX(-50%);display:flex;gap:6px;}
+.pdot{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.35);}
+.pdot.on{background:#fff;width:20px;border-radius:4px;}
+
+/* APP SCREEN BASE */
+.asc{position:absolute;inset:0;z-index:40;display:flex;flex-direction:column;transition:transform .35s cubic-bezier(.77,0,.18,1),opacity .35s;}
+.asc.h{transform:scale(.85) translateY(30px);opacity:0;pointer-events:none;}
+.asc-open{animation:aOpen .3s cubic-bezier(.34,1.56,.64,1) forwards;}
+@keyframes aOpen{from{transform:scale(.5);opacity:0;}to{transform:scale(1);opacity:1;}}
+
+/* GENERIC HEADER */
+.ghdr{padding:56px 20px 12px;display:flex;align-items:flex-end;justify-content:space-between;}
+.gtitle{font-size:32px;font-weight:700;color:#fff;}
+.gback{color:var(--accent);font-size:17px;font-weight:500;}
+.gbody{flex:1;overflow-y:auto;padding:0 16px 110px;}
+
+/* LIST CELLS */
+.cell{display:flex;align-items:center;gap:12px;padding:12px 16px;background:var(--bg-card);border-bottom:1px solid var(--sep);}
+.cell:last-child{border-bottom:none;}
+.cell:active{background:var(--bg-card2);}
+.cell-ico{width:30px;height:30px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0;}
+.cell-lbl{flex:1;font-size:17px;color:var(--text);}
+.cell-val{font-size:15px;color:var(--text2);}
+.cell-arr{color:#3a3a3c;font-size:14px;}
+.tog{width:51px;height:31px;border-radius:16px;background:var(--green);position:relative;transition:background .2s;flex-shrink:0;}
+.tog.off{background:#3a3a3c;}
+.tog::after{content:'';position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.3);transition:transform .2s;}
+.tog:not(.off)::after{transform:translateX(20px);}
+.grp-lbl{font-size:13px;color:var(--text2);letter-spacing:.3px;text-transform:uppercase;padding:16px 16px 6px;font-weight:400;}
+
+/* CONTROL CENTER */
+#cc{position:absolute;inset:0;z-index:80;background:rgba(0,0,0,.55);backdrop-filter:blur(30px);padding:70px 14px 20px;transition:transform .3s,opacity .3s;transform:translateY(-100%);opacity:0;}
+#cc.open{transform:translateY(0);opacity:1;}
+.cc-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.cc-tile{background:rgba(255,255,255,.18);border-radius:18px;padding:14px;transition:background .15s;}
+.cc-tile.on{background:rgba(255,255,255,.85);}
+.cc-tile.on .cc-lbl{color:#1c1c1e;}
+.cc-ico{font-size:22px;margin-bottom:6px;}
+.cc-lbl{font-size:12px;color:#fff;font-weight:600;}
+.cc-wide{grid-column:1/3;}
+.cc-slider{width:100%;-webkit-appearance:none;height:5px;border-radius:3px;background:rgba(255,255,255,.3);outline:none;margin-top:8px;}
+.cc-slider::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:#fff;}
+
+/* NOTIF CENTER */
+#nc{position:absolute;inset:0;z-index:75;background:rgba(0,0,0,.35);backdrop-filter:blur(30px);padding:70px 14px 20px;overflow-y:auto;transition:transform .3s;transform:translateY(-100%);}
+#nc.open{transform:translateY(0);}
+.nc-notif{background:rgba(255,255,255,.12);backdrop-filter:blur(20px);border-radius:16px;padding:14px;margin-bottom:10px;}
+.nc-hdr{display:flex;align-items:center;gap:8px;margin-bottom:8px;}
+.nc-app{font-size:12px;color:var(--text2);font-weight:500;text-transform:uppercase;letter-spacing:.3px;flex:1;}
+.nc-t{font-size:12px;color:var(--text3);}
+.nc-title{font-size:15px;color:#fff;font-weight:600;}
+.nc-body{font-size:14px;color:rgba(255,255,255,.75);margin-top:3px;line-height:1.4;}
+
+/* ══════════ SETTINGS APP ══════════ */
+#app-settings{background:#f2f2f7;}
+[data-dark="1"] #app-settings{background:#1c1c1e;}
+.st-body{flex:1;overflow-y:auto;padding-bottom:100px;}
+.st-profile{display:flex;align-items:center;gap:14px;padding:16px;background:#fff;margin:8px 16px;border-radius:12px;}
+[data-dark="1"] .st-profile{background:#2c2c2e;}
+.st-av{width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--purple));display:flex;align-items:center;justify-content:center;font-size:28px;color:#fff;font-weight:700;}
+.st-name{font-size:20px;font-weight:600;}
+.st-sub{font-size:13px;color:#8e8e93;margin-top:2px;}
+.st-grp{background:#fff;border-radius:12px;margin:0 16px 24px;overflow:hidden;}
+[data-dark="1"] .st-grp{background:#2c2c2e;}
+.st-grp .cell-lbl{color:#1c1c1e;}
+[data-dark="1"] .st-grp .cell-lbl{color:#fff;}
+.st-grp .cell{background:transparent;border-bottom:1px solid #f2f2f7;}
+[data-dark="1"] .st-grp .cell{border-bottom-color:rgba(255,255,255,.08);}
+.st-sec-lbl{font-size:13px;color:#6e6e73;text-transform:uppercase;letter-spacing:.3px;padding:0 32px 8px;}
+[data-dark="1"] .st-sec-lbl{color:#8e8e93;}
+
+/* ══════════ CALENDAR APP ══════════ */
+#app-calendar{background:#1c1c1e;}
+.cal-header{padding:56px 16px 12px;display:flex;align-items:center;justify-content:space-between;}
+.cal-month{font-size:22px;font-weight:700;color:#fff;}
+.cal-nav{display:flex;gap:16px;}
+.cal-nav-btn{color:var(--accent);font-size:20px;font-weight:500;}
+.cal-grid{padding:0 16px;}
+.cal-days-hdr{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;margin-bottom:8px;}
+.cal-dow{font-size:12px;font-weight:600;color:var(--text2);padding:4px 0;}
+.cal-cells{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;}
+.cal-cell{aspect-ratio:1;display:flex;align-items:center;justify-content:center;border-radius:50%;font-size:16px;font-weight:400;color:var(--text);cursor:pointer;transition:background .15s;}
+.cal-cell:hover{background:rgba(255,255,255,.1);}
+.cal-cell.today{background:var(--red);color:#fff;font-weight:700;}
+.cal-cell.other{color:var(--text3);}
+.cal-cell.sel{background:var(--accent);color:#fff;}
+.cal-cell.has-event::after{content:'';display:block;width:4px;height:4px;border-radius:50%;background:var(--accent);margin:1px auto 0;}
+.cal-events{padding:16px;}
+.cal-event-day{font-size:18px;font-weight:700;color:#fff;margin-bottom:12px;}
+.cal-evt{background:var(--bg-card);border-radius:12px;padding:12px 14px;margin-bottom:8px;border-left:3px solid var(--accent);}
+.cal-evt-time{font-size:12px;color:var(--text2);}
+.cal-evt-title{font-size:16px;font-weight:600;color:#fff;margin-top:2px;}
+.cal-evt-add{width:100%;padding:12px;background:var(--bg-card);border-radius:12px;color:var(--accent);font-size:16px;font-weight:500;margin-top:8px;}
+
+/* ══════════ FITNESS APP ══════════ */
+#app-fitness{background:#1c1c1e;}
+.fit-rings{display:flex;justify-content:center;padding:20px 0 10px;position:relative;}
+.ring-svg{width:180px;height:180px;}
+.ring-track{fill:none;stroke-width:14;opacity:.2;}
+.ring-prog{fill:none;stroke-width:14;stroke-linecap:round;transition:stroke-dashoffset .5s;}
+.ring-labels{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;}
+.ring-val{font-size:13px;font-weight:700;color:#fff;}
+.fit-stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;padding:12px 16px;}
+.fit-stat{background:var(--bg-card);border-radius:14px;padding:14px;}
+.fit-stat-ico{font-size:24px;margin-bottom:6px;}
+.fit-stat-val{font-size:24px;font-weight:700;color:#fff;}
+.fit-stat-unit{font-size:13px;color:var(--text2);}
+.fit-stat-lbl{font-size:13px;color:var(--text2);margin-top:2px;}
+.fit-workouts{padding:0 16px;}
+.fit-wo-title{font-size:20px;font-weight:700;color:#fff;margin-bottom:12px;}
+.fit-wo{background:var(--bg-card);border-radius:14px;padding:14px;margin-bottom:10px;display:flex;align-items:center;gap:12px;}
+.fit-wo-ico{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;}
+.fit-wo-info{flex:1;}
+.fit-wo-name{font-size:16px;font-weight:600;color:#fff;}
+.fit-wo-meta{font-size:13px;color:var(--text2);margin-top:2px;}
+.fit-wo-cals{font-size:16px;font-weight:700;color:var(--red);}
+.fit-start-btn{margin:0 16px 20px;width:calc(100% - 32px);padding:16px;background:var(--green);border-radius:14px;color:#fff;font-size:17px;font-weight:600;text-align:center;}
+
+/* ══════════ APP STORE ══════════ */
+#app-store{background:#000;}
+.store-search{margin:8px 16px 0;background:#1c1c1e;border-radius:12px;display:flex;align-items:center;gap:8px;padding:10px 14px;}
+.store-search input{flex:1;background:none;border:none;color:#fff;font-size:15px;outline:none;}
+.store-search input::placeholder{color:#636366;}
+.store-feat{padding:16px;}
+.store-feat-card{width:100%;height:200px;border-radius:18px;overflow:hidden;position:relative;background:linear-gradient(135deg,#1a1a2e,#302b63);margin-bottom:16px;display:flex;flex-direction:column;justify-content:flex-end;padding:16px;}
+.sfc-tag{font-size:11px;font-weight:700;color:var(--text2);letter-spacing:.5px;text-transform:uppercase;}
+.sfc-title{font-size:22px;font-weight:700;color:#fff;margin-top:4px;}
+.sfc-sub{font-size:14px;color:var(--text2);}
+.store-section{padding:0 16px 20px;}
+.store-sec-title{font-size:20px;font-weight:700;color:#fff;margin-bottom:14px;}
+.store-game-row{display:flex;flex-direction:column;gap:2px;background:var(--bg-card);border-radius:16px;overflow:hidden;}
+.store-game{display:flex;align-items:center;gap:12px;padding:12px 14px;background:var(--bg-card);}
+.sg-ico{width:60px;height:60px;border-radius:14px;font-size:28px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.sg-info{flex:1;}
+.sg-name{font-size:16px;font-weight:600;color:#fff;}
+.sg-genre{font-size:13px;color:var(--text2);margin-top:2px;}
+.sg-rating{font-size:12px;color:var(--text2);margin-top:2px;}
+.sg-btn{min-width:74px;height:32px;border-radius:16px;font-size:15px;font-weight:600;color:var(--accent);background:rgba(0,122,255,.15);display:flex;align-items:center;justify-content:center;gap:4px;}
+.sg-btn.ins{color:var(--accent);}
+.sg-btn.open{color:var(--accent);}
+.sg-btn.loading{background:rgba(0,122,255,.05);position:relative;overflow:hidden;}
+.sg-btn.loading::after{content:'';position:absolute;left:0;top:0;height:100%;background:rgba(0,122,255,.3);animation:dlProgress 3s linear forwards;}
+@keyframes dlProgress{from{width:0%;}to{width:100%;}}
+
+/* ══════════ GAMES ══════════ */
+.game-screen{background:#000;display:flex;flex-direction:column;}
+/* Snake */
+.snake-board{background:#111;margin:10px auto;display:block;border-radius:8px;}
+/* 2048 */
+.g2048{padding:16px;}
+.g2048-score{display:flex;justify-content:space-between;margin-bottom:12px;}
+.g2048-sc{background:var(--bg-card);border-radius:8px;padding:8px 16px;text-align:center;}
+.g2048-sc-lbl{font-size:11px;color:var(--text2);font-weight:600;text-transform:uppercase;}
+.g2048-sc-val{font-size:22px;font-weight:700;color:#fff;}
+.g2048-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;background:#2d2d2d;padding:8px;border-radius:10px;}
+.g2048-cell{aspect-ratio:1;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:700;background:#3a3a3a;color:#fff;transition:all .15s;}
+/* FlappyBird */
+.flappy-board{background:linear-gradient(to bottom,#4ec0ca,#70db70);margin:10px auto;display:block;border-radius:8px;position:relative;}
+/* Quiz */
+.quiz-q{font-size:18px;font-weight:600;color:#fff;padding:20px;line-height:1.4;}
+.quiz-opts{padding:0 16px;display:flex;flex-direction:column;gap:10px;}
+.quiz-opt{padding:14px 18px;background:var(--bg-card);border-radius:12px;text-align:left;color:#fff;font-size:16px;transition:background .15s;}
+.quiz-opt:active{background:var(--accent);}
+.quiz-opt.correct{background:var(--green)!important;}
+.quiz-opt.wrong{background:var(--red)!important;}
+/* Puzzle */
+.puzzle-grid{display:grid;gap:4px;padding:20px;margin:0 auto;}
+.pz-tile{aspect-ratio:1;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:700;cursor:pointer;transition:transform .15s;}
+.pz-tile:active{transform:scale(.95);}
+
+/* ══════════ MESSAGES / CHAT ══════════ */
+#app-messages{background:#000;}
+.msg-list{flex:1;overflow-y:auto;padding:0 16px 100px;}
+.mli{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--sep);}
+.mav{width:50px;height:50px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:700;color:#fff;flex-shrink:0;}
+.mav-img{width:50px;height:50px;border-radius:50%;object-fit:cover;flex-shrink:0;}
+.mcnt{flex:1;min-width:0;}
+.mtop{display:flex;justify-content:space-between;align-items:baseline;}
+.mname{font-size:17px;color:#fff;font-weight:500;}
+.mtime{font-size:13px;color:var(--text2);}
+.mprev{font-size:14px;color:var(--text2);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.munrd{width:10px;height:10px;border-radius:50%;background:var(--accent);flex-shrink:0;margin-top:5px;}
+/* chat */
+.chat-hdr{padding:54px 16px 12px;display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--sep);}
+.chat-back{color:var(--accent);font-size:17px;}
+.chat-av2{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:700;color:#fff;}
+.chat-nm{font-size:16px;font-weight:600;color:#fff;}
+.chat-msgs{flex:1;overflow-y:auto;padding:12px 16px;display:flex;flex-direction:column;gap:8px;}
+.bw{display:flex;flex-direction:column;}
+.bw.out{align-items:flex-end;}
+.bw.in{align-items:flex-start;}
+.bbl{max-width:72%;padding:10px 14px;border-radius:20px;font-size:16px;line-height:1.4;}
+.bbl.out{background:var(--accent);color:#fff;border-bottom-right-radius:4px;}
+.bbl.in{background:#1c1c1e;color:#fff;border-bottom-left-radius:4px;}
+.bbl-t{font-size:10px;color:var(--text3);margin-top:3px;}
+.chat-typing{padding:8px 16px;font-size:13px;color:var(--text2);font-style:italic;}
+.chat-bar{padding:10px 16px;display:flex;align-items:center;gap:10px;border-top:1px solid var(--sep);}
+.chat-inp{flex:1;background:#1c1c1e;border:1px solid #3a3a3c;border-radius:20px;padding:8px 14px;color:#fff;font-size:16px;outline:none;}
+.chat-inp::placeholder{color:#636366;}
+.chat-send-btn{width:34px;height:34px;border-radius:50%;background:var(--accent);color:#fff;font-size:16px;display:flex;align-items:center;justify-content:center;}
+
+/* ══════════ PHONE DIALER ══════════ */
+#app-phone{background:#000;}
+.ph-tabs{display:flex;justify-content:space-around;padding:8px 0 16px;}
+.ph-tab{display:flex;flex-direction:column;align-items:center;gap:3px;color:#636366;font-size:10px;}
+.ph-tab.on{color:var(--accent);}
+.ph-tab-i{font-size:22px;}
+.recent-c{display:flex;align-items:center;justify-content:space-between;padding:13px 0;border-bottom:1px solid var(--sep);}
+.rc-n{font-size:17px;color:#fff;}
+.rc-m{font-size:13px;color:var(--text2);margin-top:2px;}
+
+/* ══════════ CAMERA ══════════ */
+#app-camera{background:#000;}
+.cam-vf{flex:1;position:relative;background:linear-gradient(160deg,#0a1a0a,#0a0a1a);display:flex;align-items:center;justify-content:center;overflow:hidden;}
+.cam-grain{position:absolute;inset:0;opacity:.06;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");}
+.cam-grid-lines{position:absolute;inset:0;background:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px) 0 0/100% 33.33%,linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px) 0 0/33.33% 100%;}
+.cam-focus{width:76px;height:76px;border:1.5px solid #ffe500;border-radius:4px;animation:fp 2s infinite;}
+@keyframes fp{0%,100%{opacity:1;}50%{opacity:.35;}}
+.cam-modes{display:flex;justify-content:center;gap:22px;padding:8px 0;background:#000;}
+.cam-mode{color:#636366;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.5px;}
+.cam-mode.on{color:#ffe500;}
+.cam-ctrl{padding:16px 24px 28px;background:#000;display:flex;align-items:center;justify-content:space-between;}
+.cam-thumb{width:50px;height:50px;border-radius:8px;background:linear-gradient(135deg,#1a1a2e,#302b63);border:2px solid rgba(255,255,255,.3);}
+.cam-shutter{width:78px;height:78px;border-radius:50%;background:#fff;border:4px solid rgba(255,255,255,.3);transition:transform .1s;}
+.cam-shutter:active{transform:scale(.92);background:#e0e0e0;}
+.cam-flip-btn{width:50px;height:50px;border-radius:50%;background:rgba(255,255,255,.15);color:#fff;font-size:22px;}
+
+/* ══════════ GALLERY ══════════ */
+#app-gallery{background:#000;}
+.gal-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;}
+.gal-img{aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-size:28px;cursor:pointer;transition:opacity .15s;overflow:hidden;position:relative;}
+.gal-img:active{opacity:.7;}
+.gal-img img{width:100%;height:100%;object-fit:cover;}
+
+/* ══════════ SAFARI ══════════ */
+#app-safari{}
+.sf-url-bar{margin:8px 14px;background:#1c1c1e;border-radius:12px;display:flex;align-items:center;gap:8px;padding:9px 14px;}
+.sf-url-bar input{flex:1;background:none;border:none;color:#fff;font-size:15px;outline:none;text-align:center;}
+.sf-content{flex:1;overflow-y:auto;background:#fff;}
+.sf-toolbar{display:flex;justify-content:space-around;padding:10px 0 28px;background:#f9f9f9;border-top:1px solid #d1d1d6;}
+.sf-tb{background:none;border:none;font-size:20px;color:var(--accent);padding:4px 10px;}
+.sf-tb:disabled{opacity:.3;}
+
+/* ══════════ CLOCK ══════════ */
+#app-clock{background:#1c1c1e;}
+.clk-analog{width:180px;height:180px;border-radius:50%;border:2px solid rgba(255,255,255,.15);margin:20px auto;position:relative;background:rgba(255,255,255,.04);}
+.clk-center{position:absolute;top:50%;left:50%;width:8px;height:8px;background:#fff;border-radius:50%;transform:translate(-50%,-50%);z-index:3;}
+.hand{position:absolute;bottom:50%;left:50%;transform-origin:bottom center;transform:translateX(-50%);border-radius:2px;}
+.hnd-h{width:4px;height:55px;background:#fff;margin-left:-2px;}
+.hnd-m{width:3px;height:72px;background:#fff;margin-left:-1.5px;}
+.hnd-s{width:2px;height:82px;background:var(--red);margin-left:-1px;}
+.clk-big{font-size:70px;font-weight:200;color:#fff;letter-spacing:-3px;text-align:center;line-height:1;}
+.wc-item{display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-bottom:1px solid var(--sep);}
+.wc-city{font-size:22px;color:#fff;font-weight:300;}
+.wc-t{font-size:38px;font-weight:200;color:#fff;letter-spacing:-2px;}
+
+/* ══════════ CALCULATOR ══════════ */
+#app-calc{background:#1c1c1e;}
+.calc-disp{padding:20px 24px 10px;text-align:right;}
+.calc-hist{font-size:21px;color:var(--text2);min-height:28px;}
+.calc-res{font-size:68px;font-weight:200;color:#fff;letter-spacing:-3px;line-height:1;}
+.calc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:8px 14px 28px;}
+.c-btn{height:78px;border-radius:50%;font-size:30px;font-weight:300;display:flex;align-items:center;justify-content:center;transition:opacity .1s;}
+.c-btn:active{opacity:.6;}
+.c-gray{background:#a5a5a5;color:#1c1c1e;}
+.c-dark{background:#333;color:#fff;}
+.c-org{background:var(--orange);color:#fff;font-weight:400;}
+.c-zero{grid-column:1/3;border-radius:39px;justify-content:flex-start;padding-left:28px;}
+
+/* ══════════ MUSIC ══════════ */
+#app-music{background:linear-gradient(160deg,#1a0a2e,#2e1a0a);}
+.mus-album{width:220px;height:220px;border-radius:18px;margin:20px auto;display:flex;align-items:center;justify-content:center;font-size:72px;box-shadow:0 20px 60px rgba(0,0,0,.6);}
+.mus-info{text-align:center;padding:0 20px;}
+.mus-song{font-size:20px;font-weight:700;color:#fff;}
+.mus-artist{font-size:16px;color:var(--text2);margin-top:4px;}
+.mus-prog{width:calc(100% - 40px);margin:20px auto 6px;}
+.mus-bar{width:100%;height:4px;background:rgba(255,255,255,.2);border-radius:2px;overflow:hidden;}
+.mus-fill{height:100%;width:0;background:#fff;border-radius:2px;transition:width .5s linear;}
+.mus-times{display:flex;justify-content:space-between;font-size:12px;color:var(--text2);}
+.mus-ctrl{display:flex;align-items:center;justify-content:center;gap:32px;margin:12px 0;}
+.mc-b{color:#fff;font-size:30px;}
+.mc-b.play{font-size:48px;}
+.mus-vol{display:flex;align-items:center;gap:12px;padding:0 20px;}
+.mus-vol-bar{flex:1;height:4px;background:rgba(255,255,255,.2);border-radius:2px;}
+.mus-vol-fill{height:100%;width:65%;background:#8e8e93;border-radius:2px;}
+.mus-list{padding:16px;border-top:1px solid var(--sep);margin-top:12px;}
+.mus-track{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--sep);}
+.mt-ico{width:44px;height:44px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;}
+.mt-info{flex:1;}
+.mt-name{font-size:15px;color:#fff;font-weight:500;}
+.mt-artist{font-size:13px;color:var(--text2);margin-top:2px;}
+.mt-active{color:var(--accent);}
+
+/* ══════════ WEATHER ══════════ */
+#app-weather{background:linear-gradient(160deg,#1a3a5c,#4a8fc4);}
+.w-hero{text-align:center;padding:20px 0 24px;}
+.w-city{font-size:32px;font-weight:300;color:#fff;}
+.w-temp{font-size:86px;font-weight:200;color:#fff;letter-spacing:-4px;line-height:1;}
+.w-desc{font-size:19px;color:rgba(255,255,255,.7);}
+.w-range{font-size:17px;color:rgba(255,255,255,.6);margin-top:4px;}
+.w-card{background:rgba(255,255,255,.1);backdrop-filter:blur(20px);border-radius:16px;padding:14px;margin:0 16px 10px;}
+.w-card-title{font-size:11px;color:rgba(255,255,255,.6);text-transform:uppercase;letter-spacing:.5px;border-bottom:1px solid rgba(255,255,255,.15);padding-bottom:8px;margin-bottom:10px;}
+.w-hourly{display:flex;gap:14px;overflow-x:auto;padding-bottom:4px;}
+.wh{display:flex;flex-direction:column;align-items:center;gap:5px;min-width:42px;}
+.wh-t{font-size:12px;color:rgba(255,255,255,.7);}
+.wh-i{font-size:21px;}
+.wh-c{font-size:14px;color:#fff;font-weight:500;}
+.w-daily-row{display:flex;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.08);}
+.wd-day{font-size:16px;color:#fff;width:90px;}
+.wd-range{font-size:16px;color:#fff;}
+
+/* ══════════ MAPS ══════════ */
+#app-maps{}
+.map-view{flex:1;position:relative;background:linear-gradient(160deg,#1a2a1a,#2a1a1a,#1a1a2a);overflow:hidden;}
+.map-grid{position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.03) 0,rgba(255,255,255,.03) 1px,transparent 1px,transparent 40px),repeating-linear-gradient(90deg,rgba(255,255,255,.03) 0,rgba(255,255,255,.03) 1px,transparent 1px,transparent 40px);}
+.map-road{position:absolute;background:rgba(255,255,255,.07);border-radius:2px;}
+.map-pin{position:absolute;font-size:28px;}
+.map-search{position:absolute;top:70px;left:12px;right:12px;background:rgba(255,255,255,.95);border-radius:12px;padding:10px 14px;display:flex;align-items:center;gap:8px;color:#8e8e93;font-size:15px;}
+.map-card{position:absolute;bottom:90px;left:12px;right:12px;background:rgba(30,30,30,.95);backdrop-filter:blur(20px);border-radius:16px;padding:16px;}
+.map-toolbar{display:flex;justify-content:space-around;padding:10px 0 28px;background:rgba(0,0,0,.7);backdrop-filter:blur(20px);}
+.map-tb{background:none;border:none;color:var(--accent);font-size:11px;display:flex;flex-direction:column;align-items:center;gap:3px;}
+.map-tb-i{font-size:22px;}
+
+/* ══════════ SANBELARI (YouTube-like) ══════════ */
+#app-sanbelari{background:#0f0f0f;}
+.san-topbar{padding:54px 16px 8px;display:flex;align-items:center;justify-content:space-between;}
+.san-logo{font-size:22px;font-weight:800;color:#fff;letter-spacing:-1px;}
+.san-logo span{color:#ff0000;}
+.san-search-bar{margin:4px 16px 8px;background:#1a1a1a;border-radius:20px;display:flex;align-items:center;gap:8px;padding:9px 14px;}
+.san-search-bar input{flex:1;background:none;border:none;color:#fff;font-size:15px;outline:none;}
+.san-tabs{display:flex;gap:8px;padding:0 16px 12px;overflow-x:auto;}
+.san-tab{padding:6px 14px;border-radius:20px;background:#1a1a1a;color:var(--text2);font-size:13px;font-weight:500;white-space:nowrap;border:1px solid #2a2a2a;}
+.san-tab.on{background:#fff;color:#000;}
+.san-videos{padding:0 16px 100px;}
+.sv{margin-bottom:20px;cursor:pointer;}
+.sv-thumb{width:100%;aspect-ratio:16/9;border-radius:12px;overflow:hidden;position:relative;background:#1a1a1a;display:flex;align-items:center;justify-content:center;font-size:40px;}
+.sv-thumb video{width:100%;height:100%;object-fit:cover;}
+.sv-duration{position:absolute;bottom:6px;right:8px;background:rgba(0,0,0,.8);color:#fff;font-size:11px;font-weight:600;padding:2px 5px;border-radius:4px;}
+.sv-info{display:flex;gap:10px;margin-top:10px;}
+.sv-chan{width:36px;height:36px;border-radius:50%;background:var(--red);display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:700;color:#fff;flex-shrink:0;}
+.sv-meta{flex:1;}
+.sv-title{font-size:15px;font-weight:600;color:#fff;line-height:1.3;}
+.sv-sub{font-size:12px;color:var(--text2);margin-top:3px;}
+.sv-actions{display:flex;gap:8px;margin-top:6px;}
+.sv-act{background:#1a1a1a;border-radius:16px;padding:5px 12px;font-size:12px;color:var(--text2);display:flex;align-items:center;gap:4px;}
+/* Video player */
+.san-player{background:#000;flex:1;display:flex;flex-direction:column;}
+.san-video-wrap{width:100%;background:#000;aspect-ratio:16/9;position:relative;display:flex;align-items:center;justify-content:center;}
+.san-video-wrap video{width:100%;height:100%;object-fit:contain;}
+.san-video-wrap iframe{width:100%;height:100%;border:none;}
+.san-play-overlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.3);}
+.san-play-ico{font-size:56px;color:rgba(255,255,255,.9);}
+.san-vinfo{padding:12px 16px;}
+.san-vtitle{font-size:17px;font-weight:700;color:#fff;line-height:1.3;}
+.san-vchan{font-size:14px;color:var(--text2);margin-top:4px;}
+.san-vactions{display:flex;gap:6px;margin-top:12px;overflow-x:auto;}
+.san-vact{background:#1c1c1e;border-radius:20px;padding:8px 16px;font-size:13px;color:#fff;display:flex;align-items:center;gap:5px;white-space:nowrap;}
+/* Upload form */
+.san-upload{padding:16px;}
+.san-upload h3{font-size:20px;font-weight:700;color:#fff;margin-bottom:16px;}
+.san-inp{width:100%;background:#1c1c1e;border:1px solid #3a3a3c;border-radius:12px;padding:12px 14px;color:#fff;font-size:15px;outline:none;margin-bottom:10px;}
+.san-inp::placeholder{color:#636366;}
+.san-file-btn{width:100%;padding:14px;border-radius:12px;border:2px dashed #3a3a3c;color:var(--text2);font-size:15px;text-align:center;margin-bottom:10px;}
+.san-submit-btn{width:100%;padding:14px;background:var(--red);border-radius:12px;color:#fff;font-size:16px;font-weight:600;}
+
+/* ══════════ SELISARIUS (Facebook-like) ══════════ */
+#app-selisarius{background:#0f0f0f;}
+.sel-topbar{padding:52px 16px 10px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--sep);}
+.sel-logo{font-size:26px;font-weight:900;color:var(--accent);letter-spacing:-1px;}
+.sel-topicons{display:flex;gap:8px;}
+.sel-topico{width:36px;height:36px;border-radius:50%;background:#1c1c1e;display:flex;align-items:center;justify-content:center;font-size:18px;}
+.sel-stories{display:flex;gap:10px;padding:12px 16px;overflow-x:auto;border-bottom:1px solid var(--sep);}
+.sel-story{display:flex;flex-direction:column;align-items:center;gap:5px;min-width:62px;}
+.sel-story-av{width:58px;height:58px;border-radius:50%;border:3px solid var(--accent);display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:700;color:#fff;overflow:hidden;}
+.sel-story-av img{width:100%;height:100%;object-fit:cover;}
+.sel-story-name{font-size:11px;color:var(--text2);text-align:center;max-width:62px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.sel-compose{display:flex;gap:10px;padding:12px 16px;align-items:center;border-bottom:1px solid var(--sep);}
+.sel-compose-av{width:40px;height:40px;border-radius:50%;background:var(--accent);display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:700;color:#fff;flex-shrink:0;}
+.sel-compose-btn{flex:1;background:#1c1c1e;border-radius:20px;padding:9px 16px;text-align:left;color:#636366;font-size:15px;}
+.sel-posts{padding:0 0 100px;}
+.sel-post{background:#1c1c1e;margin-bottom:8px;}
+.sp-header{display:flex;align-items:center;gap:10px;padding:12px 16px;}
+.sp-av{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:700;color:#fff;overflow:hidden;flex-shrink:0;}
+.sp-av img{width:100%;height:100%;object-fit:cover;}
+.sp-info{flex:1;}
+.sp-name{font-size:15px;font-weight:700;color:#fff;}
+.sp-time{font-size:12px;color:var(--text2);}
+.sp-text{padding:0 16px 10px;font-size:15px;color:#fff;line-height:1.5;}
+.sp-img{width:100%;max-height:300px;object-fit:cover;display:block;}
+.sp-img-placeholder{width:100%;height:200px;display:flex;align-items:center;justify-content:center;font-size:60px;}
+.sp-actions{display:flex;padding:8px 16px;border-top:1px solid var(--sep);}
+.sp-act{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;padding:8px;font-size:14px;color:var(--text2);font-weight:500;}
+.sp-act.liked{color:var(--accent);}
+/* Post composer */
+.sel-new-post{padding:16px;}
+.sel-new-post h3{font-size:20px;font-weight:700;color:#fff;margin-bottom:16px;}
+.sel-post-inp{width:100%;background:#1c1c1e;border:none;border-radius:12px;padding:14px;color:#fff;font-size:16px;outline:none;min-height:100px;resize:none;margin-bottom:10px;}
+.sel-post-inp::placeholder{color:#636366;}
+.sel-post-media{width:100%;padding:12px;border-radius:12px;border:2px dashed #3a3a3c;color:var(--text2);font-size:15px;display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:10px;}
+.sel-post-submit{width:100%;padding:14px;background:var(--accent);border-radius:12px;color:#fff;font-size:16px;font-weight:700;}
+
+/* WALLPAPER PICKER */
+#app-wallpaper{background:#1c1c1e;}
+.wp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:0 16px 16px;}
+.wp-thumb{aspect-ratio:9/16;border-radius:12px;overflow:hidden;cursor:pointer;border:3px solid transparent;transition:border-color .2s;position:relative;}
+.wp-thumb.sel{border-color:var(--accent);}
+.wp-thumb-inner{width:100%;height:100%;}
+.wp-label{position:absolute;bottom:6px;left:0;right:0;text-align:center;font-size:11px;color:#fff;font-weight:600;text-shadow:0 1px 4px rgba(0,0,0,.8);}
+
+/* PHOTO FLASH */
+#flash{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:9999;transition:opacity .06s;}
+
+/* DARK MODE override for settings list */
+.dark-mode-active .st-grp .cell-lbl{color:#fff!important;}
+</style>
+</head>
+<body>
+<div class="phone">
+  <div class="btn-sil"></div><div class="btn-vol-up"></div><div class="btn-vol-dn"></div><div class="btn-pw"></div>
+  <div class="screen" id="scr">
+
+    <!-- WALLPAPER -->
+    <div class="wp wp-aurora" id="wallpaper"></div>
+
+    <!-- DYNAMIC ISLAND -->
+    <div class="island"><div class="island-face"></div><div class="island-cam"></div></div>
+
+    <!-- STATUS BAR -->
+    <div class="sb" id="sb">
+      <div class="sb-time" id="sb-t">9:41</div>
+      <div class="sb-right">
+        <div class="sig"><span></span><span></span><span></span><span></span></div>
+        <span id="sb-net" style="font-size:13px;font-weight:600">4G</span>
+        <div style="display:flex;flex-direction:column;align-items:center;gap:1px"><span style="border:1.5px solid #fff;border-bottom:none;border-radius:50% 50% 0 0/100% 100% 0 0;display:block;width:14px;height:7px"></span><span style="border:1.5px solid #fff;border-bottom:none;border-radius:50% 50% 0 0/100% 100% 0 0;display:block;width:9px;height:4px"></span></div>
+        <div class="bat-wrap">
+          <div class="bat-body"><div class="bat-fill" id="bat-f" style="width:80%"></div></div>
+          <div class="bat-tip"></div>
+          <span id="bat-t" style="font-size:12px;font-weight:500">80%</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- LOCK SCREEN -->
+    <div id="ls">
+      <div class="ls-overlay"></div>
+      <div class="ls-clock"><div class="ls-h" id="ls-h">9:41</div><div class="ls-d" id="ls-d">Thứ Tư, 1 tháng 4</div></div>
+      <div class="ls-notifs">
+        <div class="ls-notif"><div class="ln-ico" style="background:#2196f3">💬</div><div class="ln-txt"><div class="ln-app">Tin nhắn</div><div class="ln-msg">Mẹ: Con ăn cơm chưa vậy? 🥺</div></div></div>
+        <div class="ls-notif"><div class="ln-ico" style="background:#e91e63">📱</div><div class="ln-txt"><div class="ln-app">Selisarius</div><div class="ln-msg">Minh Anh đã thích ảnh của bạn ❤️</div></div></div>
+        <div class="ls-notif"><div class="ln-ico" style="background:#ff0000">▶</div><div class="ln-txt"><div class="ln-app">Sanbelari</div><div class="ln-msg">Video của bạn đã đạt 1K lượt xem!</div></div></div>
+      </div>
+      <div class="ls-btns"><button class="ls-btn">🔦</button><button class="ls-btn">📷</button></div>
+      <div class="ls-swipe">Vuốt lên để mở khóa</div>
+      <div class="ls-hi"></div>
+    </div>
+
+    <!-- PASSCODE -->
+    <div id="pc" class="h">
+      <div class="pc-title">Nhập Mật Khẩu</div>
+      <div class="pc-sub">iPhone của bạn</div>
+      <div class="pc-dots" id="pc-dots">
+        <div class="pc-dot"></div><div class="pc-dot"></div><div class="pc-dot"></div>
+        <div class="pc-dot"></div><div class="pc-dot"></div><div class="pc-dot"></div>
+      </div>
+      <div class="kp">
+        <button class="kp-k" onclick="ki('1')">1<div class="kp-sub"></div></button>
+        <button class="kp-k" onclick="ki('2')">2<div class="kp-sub">ABC</div></button>
+        <button class="kp-k" onclick="ki('3')">3<div class="kp-sub">DEF</div></button>
+        <button class="kp-k" onclick="ki('4')">4<div class="kp-sub">GHI</div></button>
+        <button class="kp-k" onclick="ki('5')">5<div class="kp-sub">JKL</div></button>
+        <button class="kp-k" onclick="ki('6')">6<div class="kp-sub">MNO</div></button>
+        <button class="kp-k" onclick="ki('7')">7<div class="kp-sub">PQRS</div></button>
+        <button class="kp-k" onclick="ki('8')">8<div class="kp-sub">TUV</div></button>
+        <button class="kp-k" onclick="ki('9')">9<div class="kp-sub">WXYZ</div></button>
+        <button class="kp-k" style="font-size:14px;font-weight:500" onclick="document.getElementById('pc').classList.add('h')">Huỷ</button>
+        <button class="kp-k" onclick="ki('0')">0</button>
+        <button class="kp-k" style="font-size:20px" onclick="kd()">⌫</button>
+      </div>
+    </div>
+
+    <!-- HOME -->
+    <div id="home" class="h">
+      <div class="hgrid" id="hgrid"></div>
+      <div class="pdots"><div class="pdot on"></div><div class="pdot"></div></div>
+      <div class="dock" id="dock"></div>
+      <div class="hi" onclick="goHome()"></div>
+    </div>
+
+    <!-- CONTROL CENTER -->
+    <div id="cc">
+      <div class="cc-grid">
+        <div class="cc-tile on" id="cc-wifi" onclick="ccT(this)"><div class="cc-ico">📶</div><div class="cc-lbl">Wi-Fi</div></div>
+        <div class="cc-tile on" id="cc-bt" onclick="ccT(this)"><div class="cc-ico">🔵</div><div class="cc-lbl">Bluetooth</div></div>
+        <div class="cc-tile" id="cc-air" onclick="ccT(this)"><div class="cc-ico">✈️</div><div class="cc-lbl">Chế Độ Bay</div></div>
+        <div class="cc-tile on" id="cc-data" onclick="ccT(this)"><div class="cc-ico">📡</div><div class="cc-lbl">Di Động</div></div>
+        <div class="cc-tile" id="cc-flash" onclick="ccFlash(this)"><div class="cc-ico">🔦</div><div class="cc-lbl">Đèn Pin</div></div>
+        <div class="cc-tile" id="cc-dnd" onclick="ccT(this)"><div class="cc-ico">🌙</div><div class="cc-lbl">Không Phiền</div></div>
+        <div class="cc-tile" onclick="openApp('app-camera')"><div class="cc-ico">📸</div><div class="cc-lbl">Camera</div></div>
+        <div class="cc-tile" onclick="openApp('app-calc')"><div class="cc-ico">🔢</div><div class="cc-lbl">Máy Tính</div></div>
+        <div class="cc-tile cc-wide"><div style="display:flex;align-items:center;gap:8px;margin-bottom:6px"><span>🔆</span><span style="font-size:13px;color:#fff;font-weight:600">Độ Sáng</span></div><input type="range" class="cc-slider" value="100" id="cc-bright" oninput="setBright(this.value)"/></div>
+        <div class="cc-tile cc-wide"><div style="display:flex;align-items:center;gap:8px;margin-bottom:6px"><span>🔊</span><span style="font-size:13px;color:#fff;font-weight:600">Âm Lượng</span></div><input type="range" class="cc-slider" value="60" id="cc-vol"/></div>
+      </div>
+      <button style="margin:18px auto;display:block;padding:10px 36px;background:rgba(255,255,255,.15);border-radius:20px;border:none;color:#fff;font-size:15px;" onclick="closeCC()">Đóng</button>
+    </div>
+
+    <!-- NOTIF CENTER -->
+    <div id="nc">
+      <div style="font-size:36px;font-weight:700;color:#fff;text-align:center" id="nc-d">1</div>
+      <div style="font-size:16px;color:rgba(255,255,255,.6);text-align:center;margin-bottom:20px" id="nc-day">Thứ Tư, tháng 4</div>
+      <div class="nc-notif"><div class="nc-hdr"><span class="nc-app">💬 Tin Nhắn</span><span class="nc-t">vừa xong</span></div><div class="nc-title">Mẹ</div><div class="nc-body">Con ăn cơm chưa vậy? Mẹ nấu canh chua cá lóc nè 🥺</div></div>
+      <div class="nc-notif"><div class="nc-hdr"><span class="nc-app">📱 Selisarius</span><span class="nc-t">5 phút</span></div><div class="nc-title">Minh Anh ❤️ đã thích ảnh của bạn</div><div class="nc-body">Đã thích: "Buổi chiều Sài Gòn 🌆"</div></div>
+      <div class="nc-notif"><div class="nc-hdr"><span class="nc-app">▶ Sanbelari</span><span class="nc-t">1 giờ</span></div><div class="nc-title">Video đạt 1.000 lượt xem</div><div class="nc-body">Chúc mừng! Video của bạn vừa đạt mốc 1K views!</div></div>
+      <div class="nc-notif"><div class="nc-hdr"><span class="nc-app">🏃 Thể Dục</span><span class="nc-t">2 giờ</span></div><div class="nc-title">Đã đến giờ tập luyện!</div><div class="nc-body">Bạn chưa hoàn thành mục tiêu di chuyển hôm nay.</div></div>
+      <button style="display:block;margin:20px auto;padding:10px 24px;background:rgba(255,255,255,.12);border-radius:16px;border:none;color:#fff;font-size:15px;" onclick="closeNC()">Đóng</button>
+    </div>
+
+    <!-- ════════ APP: PHONE ════════ -->
+    <div class="asc h" id="app-phone" style="background:#000">
+      <div class="ghdr"><div class="gtitle">Điện Thoại</div><button class="gback" onclick="closeApp('app-phone')">✕</button></div>
+      <div class="gbody">
+        <div class="ph-tabs">
+          <div class="ph-tab on"><div class="ph-tab-i">⭐</div>Yêu thích</div>
+          <div class="ph-tab"><div class="ph-tab-i">🕐</div>Gần đây</div>
+          <div class="ph-tab"><div class="ph-tab-i">👥</div>Danh bạ</div>
+          <div class="ph-tab"><div class="ph-tab-i">⌨️</div>Bàn phím</div>
+        </div>
+        <div class="recent-c"><div><div class="rc-n">Mẹ 👩</div><div class="rc-m">Di động · hôm qua 18:42</div></div><span style="font-size:22px;color:var(--accent)">📞</span></div>
+        <div class="recent-c"><div><div class="rc-n">Bố 👨</div><div class="rc-m">Di động · hôm qua 09:15</div></div><span style="font-size:22px;color:var(--accent)">📞</span></div>
+        <div class="recent-c"><div><div class="rc-n">Minh Anh ❤️</div><div class="rc-m">Di động · 2 ngày trước</div></div><span style="font-size:22px;color:var(--accent)">📞</span></div>
+        <div class="recent-c"><div><div class="rc-n">Công ty ABC</div><div class="rc-m" style="color:var(--red)">Nhỡ · 3 ngày trước</div></div><span style="font-size:22px;color:var(--accent)">📞</span></div>
+        <div style="display:grid;grid-template-columns:repeat(3,80px);gap:12px;justify-content:center;margin:20px auto">
+          <button class="kp-k" onclick="dn('1')">1</button><button class="kp-k" onclick="dn('2')">2<div class="kp-sub">ABC</div></button><button class="kp-k" onclick="dn('3')">3<div class="kp-sub">DEF</div></button>
+          <button class="kp-k" onclick="dn('4')">4<div class="kp-sub">GHI</div></button><button class="kp-k" onclick="dn('5')">5<div class="kp-sub">JKL</div></button><button class="kp-k" onclick="dn('6')">6<div class="kp-sub">MNO</div></button>
+          <button class="kp-k" onclick="dn('7')">7<div class="kp-sub">PQRS</div></button><button class="kp-k" onclick="dn('8')">8<div class="kp-sub">TUV</div></button><button class="kp-k" onclick="dn('9')">9<div class="kp-sub">WXYZ</div></button>
+          <button class="kp-k">*</button><button class="kp-k" onclick="dn('0')">0</button><button class="kp-k">#</button>
+        </div>
+        <div style="text-align:center;font-size:22px;color:#fff;letter-spacing:4px;margin:8px 0;min-height:30px" id="dial-d"></div>
+        <div style="display:flex;justify-content:center"><button style="width:72px;height:72px;border-radius:50%;background:var(--green);border:none;color:#fff;font-size:28px">📞</button></div>
+      </div>
+    </div>
+
+    <!-- ════════ APP: MESSAGES ════════ -->
+    <div class="asc h" id="app-messages" style="background:#000">
+      <div id="msg-list-view" style="display:flex;flex-direction:column;height:100%">
+        <div class="ghdr"><div class="gtitle">Tin Nhắn</div><button class="gback" onclick="closeApp('app-messages')">✕</button></div>
+        <div style="padding:0 16px 10px"><input style="width:100%;background:#1c1c1e;border:none;border-radius:10px;padding:8px 12px;color:#fff;font-size:15px;outline:none;" placeholder="🔍 Tìm kiếm"/></div>
+        <div class="msg-list" id="msg-list"></div>
+      </div>
+      <div id="chat-view" style="display:none;flex-direction:column;height:100%;position:absolute;inset:0;background:#000;z-index:2">
+        <div class="chat-hdr" id="chat-hdr"></div>
+        <div class="chat-typing" id="chat-typing" style="display:none">đang nhập...</div>
+        <div class="chat-msgs" id="chat-msgs"></div>
+        <div class="chat-bar">
+          <input class="chat-inp" id="chat-inp" placeholder="iMessage" onkeydown="if(event.key==='Enter')sendMsg()"/>
+          <button class="chat-send-btn" onclick="sendMsg()">↑</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ════════ APP: CAMERA ════════ -->
+    <div class="asc h" id="app-camera" style="background:#000;display:flex;flex-direction:column;">
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:58px 20px 8px;background:#000">
+        <button style="color:var(--yellow);background:none;border:none;font-size:14px">TRỰC TIẾP</button>
+        <button class="gback" onclick="closeApp('app-camera')">✕</button>
+        <button style="color:#fff;background:none;border:none;font-size:22px">⚡</button>
+      </div>
+      <div class="cam-vf"><div class="cam-grain"></div><div class="cam-grid-lines"></div><div class="cam-focus"></div></div>
+      <div class="cam-modes"><span class="cam-mode">VIDEO</span><span class="cam-mode on">ẢNH</span><span class="cam-mode">CHÂN DUNG</span><span class="cam-mode">PANO</span></div>
+      <div style="display:flex;justify-content:center;gap:10px;padding:6px;background:#000">
+        <button style="background:rgba(255,255,255,.15);border:none;color:#fff;width:36px;height:36px;border-radius:50%;font-size:12px;font-weight:600">0.5</button>
+        <button style="background:rgba(255,220,0,.25);border:none;color:#ffe500;width:36px;height:36px;border-radius:50%;font-size:12px;font-weight:600">1x</button>
+        <button style="background:rgba(255,255,255,.15);border:none;color:#fff;width:36px;height:36px;border-radius:50%;font-size:12px;font-weight:600">2x</button>
+      </div>
+      <div class="cam-ctrl"><div class="cam-thumb"></div><button class="cam-shutter" onclick="takePhoto()"></button><button class="cam-flip-btn">🔄</button></div>
+    </div>
+
+    <!-- ════════ APP: GALLERY ════════ -->
+    <div class="asc h" id="app-gallery" style="background:#000">
+      <div class="ghdr"><div class="gtitle">Ảnh</div><button class="gback" onclick="closeApp('app-gallery')">✕</button></div>
+      <div style="padding:0 16px 10px;font-size:13px;color:var(--text2)" id="gal-count">0 Ảnh</div>
+      <div class="gbody" style="padding:0 0 100px"><div class="gal-grid" id="gal-grid"></div></div>
+    </div>
+
+    <!-- ════════ APP: SAFARI ════════ -->
+    <div class="asc h" id="app-safari" style="background:#fff">
+      <div style="background:#f2f2f7;padding:56px 0 0">
+        <div class="sf-url-bar"><span>🔒</span><input id="sf-url" value="noctis-magazine.vn" onkeydown="if(event.key==='Enter')sfNav()"/><span style="color:#8e8e93">↻</span></div>
+      </div>
+      <div class="sf-content" id="sf-content">
+        <div style="padding:16px">
+          <div style="width:100%;height:160px;border-radius:14px;background:linear-gradient(135deg,#302b63,#24243e);margin-bottom:14px;display:flex;align-items:center;justify-content:center;font-size:50px">🌙</div>
+          <div style="font-size:24px;font-weight:700;color:#1c1c1e;margin-bottom:10px">NOCTIS — Tạp Chí Sáng Tạo</div>
+          <div style="font-size:15px;line-height:1.7;color:#3a3a3c;margin-bottom:10px">Khám phá thế giới nghệ thuật, triết học và phong cách sống đỉnh cao. Wabi-Sabi, Kintsugi, Slow Living...</div>
+          <div style="width:100%;height:140px;border-radius:14px;background:linear-gradient(135deg,#fc5c7d,#6a3093);margin-bottom:14px;display:flex;align-items:center;justify-content:center;font-size:50px">🎨</div>
+          <div style="font-size:20px;font-weight:700;color:#1c1c1e;margin-bottom:8px">Rothko — Bí Ẩn Màu Sắc</div>
+          <div style="font-size:15px;line-height:1.7;color:#3a3a3c">Tại sao những bức tranh này khiến người xem bật khóc? Câu trả lời nằm ở tâm lý học chiều sâu...</div>
+        </div>
+      </div>
+      <div class="sf-toolbar"><button class="sf-tb" disabled>←</button><button class="sf-tb">→</button><button class="sf-tb" onclick="closeApp('app-safari')">✕</button><button class="sf-tb">📖</button><button class="sf-tb">⧉</button></div>
+    </div>
+
+    <!-- ════════ APP: SETTINGS ════════ -->
+    <div class="asc h" id="app-settings">
+      <button onclick="closeApp('app-settings')" style="position:absolute;top:60px;right:18px;color:var(--accent);font-size:17px;z-index:10">✕</button>
+      <div class="st-body" id="st-body">
+        <div style="padding:60px 16px 0"><div style="font-size:34px;font-weight:700;color:#1c1c1e;padding:10px 0 16px" id="st-title-lbl">Cài Đặt</div></div>
+        <div class="st-profile">
+          <div class="st-av" id="st-av-ico">N</div>
+          <div><div class="st-name" id="st-username">Người Dùng</div><div class="st-sub">Apple ID, iCloud, App Store</div></div>
+          <span style="color:#c7c7cc">›</span>
+        </div>
+        <div class="st-sec-lbl">Kết Nối</div>
+        <div class="st-grp">
+          <div class="cell"><div class="cell-ico" style="background:var(--accent)">✈️</div><span class="cell-lbl" id="lbl-air">Chế Độ Bay</span><div class="tog off" onclick="stTog(this,'air')" id="tog-air" style="margin-left:auto"></div></div>
+          <div class="cell"><div class="cell-ico" style="background:var(--accent)">📶</div><span class="cell-lbl">Wi-Fi</span><span class="cell-val">iPhone của Mẹ</span><span class="cell-arr">›</span></div>
+          <div class="cell"><div class="cell-ico" style="background:var(--accent)">🔵</div><span class="cell-lbl">Bluetooth</span><span class="cell-val" id="bt-val">Bật</span><span class="cell-arr">›</span></div>
+          <div class="cell"><div class="cell-ico" style="background:var(--green)">📡</div><span class="cell-lbl">Di Động</span><span class="cell-arr">›</span></div>
+        </div>
+        <div class="st-sec-lbl">Màn Hình</div>
+        <div class="st-grp">
+          <div class="cell"><div class="cell-ico" style="background:var(--accent)">🔆</div><span class="cell-lbl">Độ Sáng</span><div style="margin-left:auto;display:flex;align-items:center;gap:8px"><input type="range" style="width:90px;-webkit-appearance:none;height:4px;background:#007aff;border-radius:2px" value="100" oninput="setBright(this.value)"/></div></div>
+          <div class="cell" onclick="openApp('app-wallpaper')"><div class="cell-ico" style="background:var(--purple)">🖼️</div><span class="cell-lbl">Hình Nền</span><span class="cell-arr">›</span></div>
+          <div class="cell"><div class="cell-ico" style="background:#1c1c1e">🌙</div><span class="cell-lbl">Chế Độ Tối</span><div class="tog off" onclick="stTog(this,'dark')" id="tog-dark" style="margin-left:auto"></div></div>
+          <div class="cell"><div class="cell-ico" style="background:var(--orange)">🔤</div><span class="cell-lbl">Cỡ Chữ</span><div style="margin-left:auto;display:flex;gap:8px"><button onclick="setFontSize(-1)" style="width:28px;height:28px;border-radius:50%;background:#3a3a3a;color:#fff;font-size:16px;border:none">A-</button><button onclick="setFontSize(1)" style="width:28px;height:28px;border-radius:50%;background:#3a3a3a;color:#fff;font-size:16px;border:none">A+</button></div></div>
+        </div>
+        <div class="st-sec-lbl">Âm Thanh</div>
+        <div class="st-grp">
+          <div class="cell"><div class="cell-ico" style="background:var(--red)">🔊</div><span class="cell-lbl">Âm Lượng</span><div style="margin-left:auto;display:flex;align-items:center;gap:8px"><input type="range" style="width:90px;-webkit-appearance:none;height:4px;background:#ff3b30;border-radius:2px" value="60" oninput="document.getElementById('cc-vol').value=this.value"/></div></div>
+          <div class="cell"><div class="cell-ico" style="background:var(--orange)">📳</div><span class="cell-lbl">Rung</span><div class="tog" onclick="stTog(this,'vib')" id="tog-vib" style="margin-left:auto"></div></div>
+          <div class="cell"><div class="cell-ico" style="background:var(--purple)">🔔</div><span class="cell-lbl">Thông Báo</span><span class="cell-arr">›</span></div>
+        </div>
+        <div class="st-sec-lbl">Chung</div>
+        <div class="st-grp">
+          <div class="cell"><div class="cell-ico" style="background:#8e8e93">⚙️</div><span class="cell-lbl">Chung</span><span class="cell-arr">›</span></div>
+          <div class="cell" onclick="openApp('app-safari')"><div class="cell-ico" style="background:var(--accent)">🧭</div><span class="cell-lbl">Safari</span><span class="cell-arr">›</span></div>
+          <div class="cell"><div class="cell-ico" style="background:var(--red)">🔒</div><span class="cell-lbl">Quyền Riêng Tư</span><span class="cell-arr">›</span></div>
+          <div class="cell" onclick="lockPhone()"><div class="cell-ico" style="background:var(--red)">🔐</div><span class="cell-lbl">Khoá Màn Hình</span><span class="cell-arr">›</span></div>
+        </div>
+        <div class="st-sec-lbl">Tài Khoản</div>
+        <div class="st-grp">
+          <div class="cell"><div class="cell-ico" style="background:var(--accent)">👤</div><span class="cell-lbl">Tên Hiển Thị</span><input id="st-name-inp" style="flex:1;background:none;border:none;color:var(--text2);font-size:15px;outline:none;text-align:right" placeholder="Nhập tên..." oninput="document.getElementById('st-username').textContent=this.value||'Người Dùng'"/></div>
+          <div class="cell" onclick="logout()"><div class="cell-ico" style="background:var(--red)">🚪</div><span class="cell-lbl" style="color:var(--red)">Đăng Xuất</span></div>
+        </div>
+        <div style="height:40px"></div>
+      </div>
+    </div>
+
+    <!-- ════════ APP: CALENDAR ════════ -->
+    <div class="asc h" id="app-calendar" style="background:#1c1c1e">
+      <div class="cal-header">
+        <div>
+          <div style="font-size:13px;color:var(--red);font-weight:600;text-transform:uppercase" id="cal-yr"></div>
+          <div class="cal-month" id="cal-month">Tháng 4</div>
+        </div>
+        <div class="cal-nav">
+          <button class="cal-nav-btn" onclick="calNav(-1)">‹</button>
+          <button class="cal-nav-btn" onclick="calNav(1)">›</button>
+        </div>
+        <button class="gback" onclick="closeApp('app-calendar')">✕</button>
+      </div>
+      <div class="cal-grid">
+        <div class="cal-days-hdr">
+          <div class="cal-dow">CN</div><div class="cal-dow">T2</div><div class="cal-dow">T3</div>
+          <div class="cal-dow">T4</div><div class="cal-dow">T5</div><div class="cal-dow">T6</div><div class="cal-dow">T7</div>
+        </div>
+        <div class="cal-cells" id="cal-cells"></div>
+      </div>
+      <div class="cal-events" id="cal-events"></div>
+    </div>
+
+    <!-- ════════ APP: FITNESS ════════ -->
+    <div class="asc h" id="app-fitness" style="background:#1c1c1e">
+      <div class="ghdr"><div class="gtitle" style="color:var(--green)">Thể Dục</div><button class="gback" onclick="closeApp('app-fitness')">✕</button></div>
+      <div class="gbody">
+        <div class="fit-rings">
+          <svg class="ring-svg" viewBox="0 0 180 180">
+            <circle class="ring-track" cx="90" cy="90" r="75" stroke="#ff3b30"/>
+            <circle class="ring-prog" cx="90" cy="90" r="75" stroke="#ff3b30" stroke-dasharray="471" stroke-dashoffset="150" transform="rotate(-90 90 90)"/>
+            <circle class="ring-track" cx="90" cy="90" r="58" stroke="#34c759"/>
+            <circle class="ring-prog" cx="90" cy="90" r="58" stroke="#34c759" stroke-dasharray="364" stroke-dashoffset="80" transform="rotate(-90 90 90)"/>
+            <circle class="ring-track" cx="90" cy="90" r="41" stroke="#5ac8fa"/>
+            <circle class="ring-prog" cx="90" cy="90" r="41" stroke="#5ac8fa" stroke-dasharray="258" stroke-dashoffset="50" transform="rotate(-90 90 90)"/>
+          </svg>
+          <div class="ring-labels">
+            <div class="ring-val" style="color:#ff3b30">🔴 340/500 Cal</div>
+            <div class="ring-val" style="color:#34c759">🟢 28/30 Phút</div>
+            <div class="ring-val" style="color:#5ac8fa">🔵 8/12 Giờ</div>
+          </div>
+        </div>
+        <div class="fit-stats">
+          <div class="fit-stat"><div class="fit-stat-ico">👣</div><div class="fit-stat-val" id="fit-steps">7,842</div><div class="fit-stat-unit">bước</div><div class="fit-stat-lbl">Bước Chân</div></div>
+          <div class="fit-stat"><div class="fit-stat-ico">📏</div><div class="fit-stat-val">5.2</div><div class="fit-stat-unit">km</div><div class="fit-stat-lbl">Quãng Đường</div></div>
+          <div class="fit-stat"><div class="fit-stat-ico">🔥</div><div class="fit-stat-val">340</div><div class="fit-stat-unit">kcal</div><div class="fit-stat-lbl">Đã Đốt</div></div>
+          <div class="fit-stat"><div class="fit-stat-ico">❤️</div><div class="fit-stat-val">72</div><div class="fit-stat-unit">bpm</div><div class="fit-stat-lbl">Nhịp Tim</div></div>
+          <div class="fit-stat"><div class="fit-stat-ico">💧</div><div class="fit-stat-val">1.8</div><div class="fit-stat-unit">lít</div><div class="fit-stat-lbl">Nước Uống</div></div>
+          <div class="fit-stat"><div class="fit-stat-ico">😴</div><div class="fit-stat-val">7.5</div><div class="fit-stat-unit">giờ</div><div class="fit-stat-lbl">Giấc Ngủ</div></div>
+        </div>
+        <div class="fit-workouts">
+          <div class="fit-wo-title">Lịch Sử Tập Luyện</div>
+          <div class="fit-wo"><div class="fit-wo-ico" style="background:#1a3a1a">🏃</div><div class="fit-wo-info"><div class="fit-wo-name">Chạy Bộ</div><div class="fit-wo-meta">5.2 km · 35 phút · hôm nay</div></div><div class="fit-wo-cals">320 kcal</div></div>
+          <div class="fit-wo"><div class="fit-wo-ico" style="background:#1a1a3a">🚴</div><div class="fit-wo-info"><div class="fit-wo-name">Đạp Xe</div><div class="fit-wo-meta">12 km · 45 phút · hôm qua</div></div><div class="fit-wo-cals">280 kcal</div></div>
+          <div class="fit-wo"><div class="fit-wo-ico" style="background:#3a1a1a">🏋️</div><div class="fit-wo-info"><div class="fit-wo-name">Gym</div><div class="fit-wo-meta">60 phút · 2 ngày trước</div></div><div class="fit-wo-cals">450 kcal</div></div>
+          <div class="fit-wo"><div class="fit-wo-ico" style="background:#1a2a2a">🧘</div><div class="fit-wo-info"><div class="fit-wo-name">Yoga</div><div class="fit-wo-meta">30 phút · 3 ngày trước</div></div><div class="fit-wo-cals">120 kcal</div></div>
+        </div>
+        <button class="fit-start-btn" onclick="startWorkout()">+ Bắt Đầu Tập Luyện</button>
+      </div>
+    </div>
+
+    <!-- ════════ APP: APP STORE ════════ -->
+    <div class="asc h" id="app-store" style="background:#000">
+      <div style="padding:54px 16px 0;display:flex;align-items:center;justify-content:space-between">
+        <div style="font-size:28px;font-weight:700;color:#fff">App Store</div>
+        <button class="gback" onclick="closeApp('app-store')">✕</button>
+      </div>
+      <div class="store-search" style="margin-top:10px"><span>🔍</span><input placeholder="Trò chơi, ứng dụng và hơn thế nữa" style="flex:1;background:none;border:none;color:#fff;font-size:15px;outline:none;"/></div>
+      <div style="flex:1;overflow-y:auto;padding-bottom:100px">
+        <div style="padding:16px">
+          <div class="store-feat-card">
+            <div class="sfc-tag">🎮 Game Tuần Này</div>
+            <div class="sfc-title">NOCTIS GAMES</div>
+            <div class="sfc-sub">5 trò chơi mới đỉnh nhất</div>
+          </div>
+        </div>
+        <div class="store-section">
+          <div class="store-sec-title">🎮 Games Miễn Phí</div>
+          <div class="store-game-row" id="game-list"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ════════ GAMES ════════ -->
+    <!-- Snake -->
+    <div class="asc h game-screen" id="app-snake" style="background:#111">
+      <div class="ghdr" style="padding-bottom:6px"><div class="gtitle">🐍 Rắn Săn Mồi</div><button class="gback" onclick="closeApp('app-snake');stopSnake()">✕</button></div>
+      <div style="text-align:center;color:var(--text2);font-size:14px;margin-bottom:6px">Điểm: <span id="snake-score">0</span></div>
+      <canvas id="snake-cvs" class="snake-board" width="340" height="340"></canvas>
+      <div style="display:grid;grid-template-columns:repeat(3,60px);gap:8px;justify-content:center;margin-top:10px">
+        <div></div><button onclick="snakeDir('up')" style="height:50px;background:#2a2a2a;border:none;border-radius:10px;color:#fff;font-size:22px">↑</button><div></div>
+        <button onclick="snakeDir('left')" style="height:50px;background:#2a2a2a;border:none;border-radius:10px;color:#fff;font-size:22px">←</button>
+        <button onclick="snakeDir('down')" style="height:50px;background:#2a2a2a;border:none;border-radius:10px;color:#fff;font-size:22px">↓</button>
+        <button onclick="snakeDir('right')" style="height:50px;background:#2a2a2a;border:none;border-radius:10px;color:#fff;font-size:22px">→</button>
+      </div>
+    </div>
+    <!-- 2048 -->
+    <div class="asc h game-screen" id="app-2048" style="background:#1c1c1e">
+      <div class="ghdr"><div class="gtitle">2️⃣0️⃣4️⃣8️⃣</div><button class="gback" onclick="closeApp('app-2048')">✕</button></div>
+      <div class="g2048">
+        <div class="g2048-score">
+          <div class="g2048-sc"><div class="g2048-sc-lbl">ĐIỂM</div><div class="g2048-sc-val" id="g2048-score">0</div></div>
+          <div class="g2048-sc"><div class="g2048-sc-lbl">CAO NHẤT</div><div class="g2048-sc-val" id="g2048-best">0</div></div>
+          <button onclick="init2048()" style="background:var(--orange);border:none;border-radius:10px;color:#fff;padding:8px 14px;font-size:14px;font-weight:700">MỚI</button>
+        </div>
+        <div class="g2048-grid" id="g2048-grid"></div>
+        <div style="text-align:center;margin-top:14px;color:var(--text2);font-size:13px">Vuốt để ghép số, đạt 2048 để thắng!</div>
+      </div>
+    </div>
+    <!-- Quiz -->
+    <div class="asc h game-screen" id="app-quiz" style="background:#1c1c1e">
+      <div class="ghdr"><div class="gtitle">🧠 Đố Vui</div><button class="gback" onclick="closeApp('app-quiz')">✕</button></div>
+      <div style="display:flex;justify-content:space-between;padding:0 20px;color:var(--text2);font-size:14px">
+        <span>Câu <span id="quiz-num">1</span>/10</span>
+        <span>🏆 <span id="quiz-score">0</span> điểm</span>
+      </div>
+      <div class="quiz-q" id="quiz-q"></div>
+      <div class="quiz-opts" id="quiz-opts"></div>
+    </div>
+    <!-- Puzzle -->
+    <div class="asc h game-screen" id="app-puzzle" style="background:#1c1c1e">
+      <div class="ghdr"><div class="gtitle">🧩 Xếp Hình</div><button class="gback" onclick="closeApp('app-puzzle')">✕</button></div>
+      <div style="text-align:center;color:var(--text2);font-size:14px;margin-bottom:10px">Di chuyển: <span id="pz-moves">0</span></div>
+      <div class="puzzle-grid" id="pz-grid" style="grid-template-columns:repeat(3,1fr);width:290px"></div>
+      <button onclick="initPuzzle()" style="display:block;margin:16px auto;padding:10px 24px;background:var(--accent);border:none;border-radius:12px;color:#fff;font-size:15px;font-weight:600">Xáo Trộn</button>
+    </div>
+    <!-- WordGame -->
+    <div class="asc h game-screen" id="app-word" style="background:#1c1c1e">
+      <div class="ghdr"><div class="gtitle">🔤 Đoán Chữ</div><button class="gback" onclick="closeApp('app-word')">✕</button></div>
+      <div style="padding:16px">
+        <div style="color:var(--text2);font-size:14px;margin-bottom:12px">Đoán từ tiếng Anh (5 chữ) · <span id="word-tries">6</span> lần thử còn lại</div>
+        <div id="word-grid" style="display:flex;flex-direction:column;gap:6px;margin-bottom:16px"></div>
+        <div id="word-keyboard" style="display:flex;flex-direction:column;gap:6px;align-items:center"></div>
+      </div>
+    </div>
+
+    <!-- ════════ APP: CLOCK ════════ -->
+    <div class="asc h" id="app-clock" style="background:#1c1c1e">
+      <div class="ghdr"><div class="gtitle">Đồng Hồ</div><button class="gback" onclick="closeApp('app-clock')">✕</button></div>
+      <div class="gbody">
+        <div class="clk-analog" id="clk-a"><div class="hand hnd-h" id="hnd-h"></div><div class="hand hnd-m" id="hnd-m"></div><div class="hand hnd-s" id="hnd-s"></div><div class="clk-center"></div></div>
+        <div class="clk-big" id="clk-big">00:00:00</div>
+        <div style="text-align:center;font-size:16px;color:var(--text2);margin-top:4px" id="clk-date"></div>
+        <div style="margin-top:20px;padding-top:16px;border-top:1px solid var(--sep)">
+          <div style="font-size:18px;font-weight:700;color:#fff;margin-bottom:12px">Đồng Hồ Thế Giới</div>
+          <div class="wc-item"><div><div class="wc-city">Hồ Chí Minh</div><div style="font-size:13px;color:var(--text2)">Hôm nay · UTC+7</div></div><div class="wc-t" id="wc-hcm">--:--</div></div>
+          <div class="wc-item"><div><div class="wc-city">Tokyo</div><div style="font-size:13px;color:var(--text2)">+2 giờ · UTC+9</div></div><div class="wc-t" id="wc-tok">--:--</div></div>
+          <div class="wc-item"><div><div class="wc-city">London</div><div style="font-size:13px;color:var(--text2)">-6 giờ · UTC+1</div></div><div class="wc-t" id="wc-lon">--:--</div></div>
+          <div class="wc-item"><div><div class="wc-city">New York</div><div style="font-size:13px;color:var(--text2)">-11 giờ · UTC-4</div></div><div class="wc-t" id="wc-ny">--:--</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ════════ APP: CALCULATOR ════════ -->
+    <div class="asc h" id="app-calc" style="background:#1c1c1e">
+      <div class="ghdr"><div class="gtitle">Máy Tính</div><button class="gback" onclick="closeApp('app-calc')">✕</button></div>
+      <div class="calc-disp"><div class="calc-hist" id="calc-h"></div><div class="calc-res" id="calc-r">0</div></div>
+      <div class="calc-grid">
+        <button class="c-btn c-gray" onclick="cAC()">AC</button><button class="c-btn c-gray" onclick="cTog()">+/-</button><button class="c-btn c-gray" onclick="cPct()">%</button><button class="c-btn c-org" onclick="cOp('÷')">÷</button>
+        <button class="c-btn c-dark" onclick="cN('7')">7</button><button class="c-btn c-dark" onclick="cN('8')">8</button><button class="c-btn c-dark" onclick="cN('9')">9</button><button class="c-btn c-org" onclick="cOp('×')">×</button>
+        <button class="c-btn c-dark" onclick="cN('4')">4</button><button class="c-btn c-dark" onclick="cN('5')">5</button><button class="c-btn c-dark" onclick="cN('6')">6</button><button class="c-btn c-org" onclick="cOp('−')">−</button>
+        <button class="c-btn c-dark" onclick="cN('1')">1</button><button class="c-btn c-dark" onclick="cN('2')">2</button><button class="c-btn c-dark" onclick="cN('3')">3</button><button class="c-btn c-org" onclick="cOp('+')">+</button>
+        <button class="c-btn c-dark c-zero" onclick="cN('0')">0</button><button class="c-btn c-dark" onclick="cN('.')">.</button><button class="c-btn c-org" onclick="cEq()">=</button>
+      </div>
+    </div>
+
+    <!-- ════════ APP: MUSIC ════════ -->
+    <div class="asc h" id="app-music" style="background:linear-gradient(160deg,#1a0a2e,#2e1a0a)">
+      <div class="ghdr"><div class="gtitle">Nhạc</div><button class="gback" onclick="closeApp('app-music')">✕</button></div>
+      <div class="gbody">
+        <div style="text-align:center">
+          <div class="mus-album" id="mus-alb" style="background:linear-gradient(135deg,#302b63,#fc5c7d)">🎵</div>
+          <div class="mus-info"><div class="mus-song" id="mus-sng">Chạy Ngay Đi</div><div class="mus-artist" id="mus-art">SƠNTÙNG M-TP</div></div>
+          <div class="mus-prog"><div class="mus-bar"><div class="mus-fill" id="mus-fill"></div></div><div class="mus-times"><span id="mus-cur">0:00</span><span id="mus-tot">3:45</span></div></div>
+          <div class="mus-ctrl"><button class="mc-b" onclick="pSong(-1)">⏮</button><button class="mc-b play" id="mc-play" onclick="togglePlay()">⏸</button><button class="mc-b" onclick="pSong(1)">⏭</button></div>
+          <div class="mus-vol"><span style="color:var(--text2)">🔈</span><div class="mus-vol-bar"><div class="mus-vol-fill"></div></div><span style="color:var(--text2)">🔊</span></div>
+        </div>
+        <div class="mus-list" id="mus-list"></div>
+      </div>
+    </div>
+
+    <!-- ════════ APP: WEATHER ════════ -->
+    <div class="asc h" id="app-weather" style="background:linear-gradient(160deg,#1a3a5c,#4a8fc4)">
+      <div class="ghdr"><div class="gtitle" style="color:#fff">Thời Tiết</div><button onclick="closeApp('app-weather')" style="color:rgba(255,255,255,.7);font-size:17px">✕</button></div>
+      <div class="gbody">
+        <div class="w-hero"><div class="w-city">Hồ Chí Minh</div><div class="w-temp">32°</div><div class="w-desc">☀️ Nắng nhẹ</div><div class="w-range">↑35° ↓26°</div></div>
+        <div class="w-card"><div class="w-card-title">🕐 THEO GIỜ</div><div class="w-hourly"><div class="wh"><div class="wh-t">Bây giờ</div><div class="wh-i">🌤️</div><div class="wh-c">32°</div></div><div class="wh"><div class="wh-t">13:00</div><div class="wh-i">☀️</div><div class="wh-c">34°</div></div><div class="wh"><div class="wh-t">14:00</div><div class="wh-i">☀️</div><div class="wh-c">35°</div></div><div class="wh"><div class="wh-t">15:00</div><div class="wh-i">⛅</div><div class="wh-c">33°</div></div><div class="wh"><div class="wh-t">16:00</div><div class="wh-i">🌦️</div><div class="wh-c">30°</div></div><div class="wh"><div class="wh-t">17:00</div><div class="wh-i">🌧️</div><div class="wh-c">27°</div></div><div class="wh"><div class="wh-t">18:00</div><div class="wh-i">🌙</div><div class="wh-c">25°</div></div></div></div>
+        <div class="w-card"><div class="w-card-title">📅 7 NGÀY</div><div class="w-daily-row"><div class="wd-day">Hôm nay</div><div>🌤️</div><div class="wd-range">26°–35°</div></div><div class="w-daily-row"><div class="wd-day">Thứ Ba</div><div>☀️</div><div class="wd-range">27°–36°</div></div><div class="w-daily-row"><div class="wd-day">Thứ Tư</div><div>🌦️</div><div class="wd-range">25°–33°</div></div><div class="w-daily-row"><div class="wd-day">Thứ Năm</div><div>🌧️</div><div class="wd-range">24°–30°</div></div><div class="w-daily-row"><div class="wd-day">Thứ Sáu</div><div>⛅</div><div class="wd-range">25°–32°</div></div><div class="w-daily-row"><div class="wd-day">Thứ Bảy</div><div>☀️</div><div class="wd-range">26°–35°</div></div><div class="w-daily-row" style="border:none"><div class="wd-day">Chủ Nhật</div><div>☀️</div><div class="wd-range">27°–36°</div></div></div>
+      </div>
+    </div>
+
+    <!-- ════════ APP: MAPS ════════ -->
+    <div class="asc h" id="app-maps" style="background:#1a2a1a">
+      <div style="position:absolute;top:0;left:0;right:0;bottom:0">
+        <div class="map-view">
+          <div class="map-grid"></div>
+          <div class="map-road" style="width:82%;height:4px;top:44%;left:9%;transform:rotate(-7deg)"></div>
+          <div class="map-road" style="width:4px;height:55%;top:22%;left:36%"></div>
+          <div class="map-road" style="width:4px;height:48%;top:26%;left:64%"></div>
+          <div class="map-road" style="width:58%;height:3px;top:64%;left:22%"></div>
+          <div class="map-pin" style="top:39%;left:47%">📍</div>
+          <div class="map-pin" style="top:59%;left:29%;font-size:22px">🏪</div>
+          <div class="map-pin" style="top:24%;left:61%;font-size:22px">🏥</div>
+          <div class="map-pin" style="top:50%;left:70%;font-size:20px">☕</div>
+        </div>
+        <div class="map-search"><span>🔍</span><span style="color:#8e8e93">Tìm địa điểm...</span></div>
+        <div style="position:absolute;top:56px;right:12px;background:rgba(30,30,30,.9);border-radius:12px;overflow:hidden">
+          <button style="display:block;width:44px;height:44px;background:none;border:none;color:#fff;font-size:20px;border-bottom:1px solid #3a3a3a">+</button>
+          <button style="display:block;width:44px;height:44px;background:none;border:none;color:#fff;font-size:20px">−</button>
+        </div>
+        <div class="map-card">
+          <div style="font-size:18px;font-weight:700;color:#fff">📍 Vị trí hiện tại</div>
+          <div style="font-size:14px;color:var(--text2);margin-top:3px">Quận 1, Hồ Chí Minh, Việt Nam</div>
+          <div style="display:flex;gap:10px;margin-top:12px">
+            <button style="flex:1;padding:8px;background:var(--accent);border:none;border-radius:8px;color:#fff;font-size:13px;font-weight:600">🚗 Chỉ Đường</button>
+            <button style="flex:1;padding:8px;background:rgba(255,255,255,.15);border:none;border-radius:8px;color:#fff;font-size:13px">📤 Chia Sẻ</button>
+          </div>
+        </div>
+        <div class="map-toolbar" style="position:absolute;bottom:0;left:0;right:0">
+          <button class="map-tb" onclick="closeApp('app-maps')"><span class="map-tb-i">←</span><span>Quay lại</span></button>
+          <button class="map-tb"><span class="map-tb-i">🔍</span><span>Tìm</span></button>
+          <button class="map-tb"><span class="map-tb-i">🧭</span><span>Vị trí</span></button>
+          <button class="map-tb"><span class="map-tb-i">❤️</span><span>Yêu thích</span></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ════════ APP: SANBELARI (YouTube-like) ════════ -->
+    <div class="asc h" id="app-sanbelari" style="background:#0f0f0f">
+      <!-- Main feed -->
+      <div id="san-feed" style="display:flex;flex-direction:column;height:100%">
+        <div class="san-topbar">
+          <div class="san-logo">sanbe<span>LARI</span></div>
+          <div style="display:flex;gap:10px">
+            <button style="background:none;border:none;font-size:22px" onclick="showSanUpload()">📤</button>
+            <button class="gback" onclick="closeApp('app-sanbelari')">✕</button>
+          </div>
+        </div>
+        <div class="san-search-bar"><span>🔍</span><input placeholder="Tìm kiếm..." style="flex:1;background:none;border:none;color:#fff;font-size:15px;outline:none"/></div>
+        <div class="san-tabs">
+          <div class="san-tab on">Tất Cả</div><div class="san-tab">Âm Nhạc</div><div class="san-tab">Gaming</div><div class="san-tab">Vlogs</div><div class="san-tab">Tin Tức</div><div class="san-tab">Nấu Ăn</div>
+        </div>
+        <div class="san-videos" id="san-video-list"></div>
+      </div>
+      <!-- Upload form -->
+      <div id="san-upload-form" style="display:none;background:#0f0f0f;padding:0;position:absolute;inset:0;z-index:5;overflow-y:auto">
+        <div style="padding:54px 16px 0;display:flex;align-items:center;gap:12px;margin-bottom:16px">
+          <button onclick="hideSanUpload()" style="color:var(--accent);font-size:17px;background:none;border:none">← Quay lại</button>
+          <div style="font-size:20px;font-weight:700;color:#fff">Tải Video Lên</div>
+        </div>
+        <div class="san-upload">
+          <input class="san-inp" id="san-title-inp" placeholder="Tiêu đề video *"/>
+          <input class="san-inp" id="san-chan-inp" placeholder="Tên kênh của bạn *"/>
+          <input class="san-inp" id="san-link-inp" placeholder="Link YouTube (youtube.com/watch?v=...)"/>
+          <div style="display:flex;gap:8px;margin-bottom:10px">
+            <select class="san-inp" id="san-cat-inp" style="flex:1;padding:10px;border-radius:12px;background:#1c1c1e;color:#fff;border:1px solid #3a3a3c">
+              <option value="">Chủ đề...</option>
+              <option>Âm Nhạc</option><option>Gaming</option><option>Vlogs</option><option>Tin Tức</option><option>Nấu Ăn</option><option>Giáo Dục</option><option>Khác</option>
+            </select>
+          </div>
+          <textarea class="san-inp" id="san-desc-inp" placeholder="Mô tả video..." style="min-height:80px;resize:vertical"></textarea>
+          <button class="san-submit-btn" onclick="submitVideo()">🚀 Đăng Lên</button>
+        </div>
+      </div>
+      <!-- Video player -->
+      <div id="san-player" style="display:none;background:#0f0f0f;position:absolute;inset:0;z-index:5;overflow-y:auto">
+        <div class="san-video-wrap" id="san-video-wrap"></div>
+        <div class="san-vinfo">
+          <div class="san-vtitle" id="san-v-title"></div>
+          <div class="san-vchan" id="san-v-chan"></div>
+          <div class="san-vactions">
+            <button class="san-vact" id="san-like-btn" onclick="likeVideo()">👍 <span id="san-likes">0</span></button>
+            <button class="san-vact" onclick=""><span>👎</span></button>
+            <button class="san-vact" onclick="">📤 Chia sẻ</button>
+            <button class="san-vact" onclick="">💾 Lưu</button>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;margin-top:12px;padding:12px 0;border-top:1px solid var(--sep)">
+            <div style="width:40px;height:40px;border-radius:50%;background:var(--red);display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:700;color:#fff" id="san-v-av">S</div>
+            <div style="flex:1"><div style="font-size:15px;font-weight:600;color:#fff" id="san-v-chan2"></div><div style="font-size:13px;color:var(--text2)" id="san-v-subs">1.2K người đăng ký</div></div>
+            <button style="background:var(--red);border:none;border-radius:20px;color:#fff;padding:8px 16px;font-size:14px;font-weight:600">Đăng ký</button>
+          </div>
+          <div style="background:#1c1c1e;border-radius:12px;padding:12px;margin-top:8px">
+            <div style="font-size:13px;color:var(--text2)" id="san-v-views"></div>
+            <div style="font-size:14px;color:var(--text2);margin-top:6px;line-height:1.5" id="san-v-desc"></div>
+          </div>
+        </div>
+        <button onclick="hideSanPlayer()" style="position:absolute;top:8px;right:8px;background:rgba(0,0,0,.6);border:none;border-radius:50%;width:32px;height:32px;color:#fff;font-size:16px;z-index:10">✕</button>
+      </div>
+    </div>
+
+    <!-- ════════ APP: SELISARIUS (Facebook-like) ════════ -->
+    <div class="asc h" id="app-selisarius" style="background:#0f0f0f">
+      <div id="sel-feed-view" style="display:flex;flex-direction:column;height:100%">
+        <div class="sel-topbar">
+          <div class="sel-logo">selisarius</div>
+          <div class="sel-topicons">
+            <button class="sel-topico">🔍</button>
+            <button class="sel-topico" onclick="showSelPost()">✏️</button>
+            <button class="sel-topico" onclick="closeApp('app-selisarius')">✕</button>
+          </div>
+        </div>
+        <!-- Stories -->
+        <div class="sel-stories" id="sel-stories"></div>
+        <!-- Compose bar -->
+        <div class="sel-compose">
+          <div class="sel-compose-av" id="sel-my-av">N</div>
+          <button class="sel-compose-btn" onclick="showSelPost()">Bạn đang nghĩ gì?</button>
+          <button style="background:#1c1c1e;border:none;border-radius:10px;padding:8px 12px;color:var(--green);font-size:20px" onclick="showSelPost()">🖼️</button>
+        </div>
+        <!-- Posts -->
+        <div class="sel-posts" id="sel-posts" style="flex:1;overflow-y:auto"></div>
+      </div>
+      <!-- New post composer -->
+      <div id="sel-new-post-view" style="display:none;background:#0f0f0f;position:absolute;inset:0;z-index:5;overflow-y:auto">
+        <div style="padding:54px 16px 0;display:flex;align-items:center;gap:12px;margin-bottom:16px">
+          <button onclick="hideSelPost()" style="color:var(--accent);font-size:17px;background:none;border:none">← Huỷ</button>
+          <div style="font-size:20px;font-weight:700;color:#fff">Tạo Bài Viết</div>
+        </div>
+        <div style="padding:0 16px">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:16px">
+            <div class="sel-compose-av" style="width:42px;height:42px;border-radius:50%;font-size:18px" id="sel-new-av">N</div>
+            <div style="font-size:15px;font-weight:600;color:#fff" id="sel-new-name">Người Dùng</div>
+          </div>
+          <textarea class="sel-post-inp" id="sel-post-text" placeholder="Bạn đang nghĩ gì?"></textarea>
+          <input id="sel-post-img" type="file" accept="image/*" style="display:none" onchange="previewSelImg(this)"/>
+          <div id="sel-img-preview" style="margin-bottom:10px"></div>
+          <button class="sel-post-media" onclick="document.getElementById('sel-post-img').click()">🖼️ Thêm Ảnh</button>
+          <button class="sel-post-submit" onclick="submitSelPost()">Đăng Bài</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ════════ APP: WALLPAPER PICKER ════════ -->
+    <div class="asc h" id="app-wallpaper" style="background:#1c1c1e">
+      <div class="ghdr"><div class="gtitle">Hình Nền</div><button class="gback" onclick="closeApp('app-wallpaper')">✕</button></div>
+      <div class="gbody" style="padding:0 0 100px">
+        <div class="grp-lbl">Gradient</div>
+        <div class="wp-grid" id="wp-grid"></div>
+        <div class="grp-lbl" style="padding:16px 16px 8px">Màu đơn</div>
+        <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:10px;padding:0 16px" id="color-grid"></div>
+      </div>
+    </div>
+
+    <!-- HOME INDICATOR overlay -->
+    <div style="position:absolute;bottom:9px;left:50%;transform:translateX(-50%);width:130px;height:5px;background:rgba(255,255,255,.35);border-radius:3px;z-index:250;" onclick="goHome()"></div>
+
+  </div><!-- /screen -->
+</div><!-- /phone -->
+
+<div id="flash"></div>
+
+<script>
+/* ══════════════════════════════════════════
+   STATE & STORAGE
+══════════════════════════════════════════ */
+const LS = key => localStorage.getItem('iph_'+key);
+const LS_SET = (key,val) => localStorage.setItem('iph_'+key, typeof val==='string'?val:JSON.stringify(val));
+
+let STATE = {
+  unlocked: false,
+  pcCode: '',
+  darkMode: LS('dark')==='1',
+  brightness: parseInt(LS('bright')||'100'),
+  fontSize: parseInt(LS('fs')||'16'),
+  currentWp: LS('wp')||'wp-aurora',
+  airplaneMode: false,
+};
+
+/* ══════════════════════════════════════════
+   APPS CONFIG
+══════════════════════════════════════════ */
+const APPS = [
+  {id:'phone',    lbl:'Điện Thoại', ico:'📞', bg:'linear-gradient(135deg,#34c759,#248a3d)', badge:2},
+  {id:'messages', lbl:'Tin Nhắn',   ico:'💬', bg:'linear-gradient(135deg,#34c759,#248a3d)', badge:4},
+  {id:'safari',   lbl:'Safari',     ico:'🧭', bg:'linear-gradient(135deg,#007aff,#0055c4)', badge:0},
+  {id:'music',    lbl:'Nhạc',       ico:'🎵', bg:'linear-gradient(135deg,#fc3c44,#c4162a)', badge:0},
+  {id:'camera',   lbl:'Camera',     ico:'📷', bg:'linear-gradient(135deg,#1c1c1e,#3a3a3c)', badge:0},
+  {id:'gallery',  lbl:'Ảnh',        ico:'🖼️', bg:'linear-gradient(135deg,#ff9500,#ff5e3a)', badge:0},
+  {id:'weather',  lbl:'Thời Tiết',  ico:'🌤️', bg:'linear-gradient(135deg,#3a7bd5,#3a6073)', badge:0},
+  {id:'maps',     lbl:'Bản Đồ',     ico:'🗺️', bg:'linear-gradient(135deg,#34c759,#007aff)', badge:0},
+  {id:'clock',    lbl:'Đồng Hồ',    ico:'🕐', bg:'linear-gradient(135deg,#1c1c1e,#3a3a3c)', badge:0},
+  {id:'calc',     lbl:'Máy Tính',   ico:'🔢', bg:'linear-gradient(135deg,#ff9500,#ff6000)', badge:0},
+  {id:'calendar', lbl:'Lịch',       ico:'📅', bg:'linear-gradient(135deg,#ff3b30,#ff2d55)', badge:1},
+  {id:'fitness',  lbl:'Thể Dục',    ico:'💪', bg:'linear-gradient(135deg,#34c759,#30d158)', badge:0},
+  {id:'store',    lbl:'App Store',  ico:'🛒', bg:'linear-gradient(135deg,#007aff,#5856d6)', badge:0},
+  {id:'sanbelari',lbl:'Sanbelari',  ico:'▶',  bg:'linear-gradient(135deg,#ff0000,#cc0000)', badge:0},
+  {id:'selisarius',lbl:'Selisarius',ico:'👥', bg:'linear-gradient(135deg,#1877f2,#0a5dc2)', badge:3},
+  {id:'settings', lbl:'Cài Đặt',   ico:'⚙️', bg:'linear-gradient(135deg,#8e8e93,#636366)', badge:0},
+];
+const DOCK_IDS = ['phone','messages','safari','music'];
+
+/* ══════════════════════════════════════════
+   INIT
+══════════════════════════════════════════ */
+window.onload = () => {
+  renderHome();
+  initSwipes();
+  startClock();
+  initBattery();
+  initMessages();
+  initSanbelari();
+  initSelisarius();
+  renderCalendar();
+  renderGallery();
+  renderWpPicker();
+  renderGameList();
+  renderMusicList();
+  init2048();
+  initPuzzle();
+  initQuiz();
+  initWord();
+  applySettings();
+  if(STATE.darkMode) applyDark(true);
+};
+
+/* ══════════════════════════════════════════
+   HOME GRID & DOCK
+══════════════════════════════════════════ */
+function renderHome(){
+  const main = APPS.filter(a=>!DOCK_IDS.includes(a.id));
+  const dock = APPS.filter(a=>DOCK_IDS.includes(a.id));
+  document.getElementById('hgrid').innerHTML = main.map(a=>`
+    <div class="aico" onclick="openApp('app-${a.id}')">
+      <div class="aim" style="background:${a.bg}">
+        <span>${a.ico}</span>
+        ${a.badge?`<div class="abadge">${a.badge}</div>`:''}
+      </div>
+      <div class="albl">${a.lbl}</div>
+    </div>`).join('');
+  document.getElementById('dock').innerHTML = dock.map(a=>`
+    <div class="aico" onclick="openApp('app-${a.id}')">
+      <div class="aim" style="background:${a.bg}">
+        <span>${a.ico}</span>
+        ${a.badge?`<div class="abadge">${a.badge}</div>`:''}
+      </div>
+      <div class="albl">${a.lbl}</div>
+    </div>`).join('');
+}
+
+/* ══════════════════════════════════════════
+   LOCK / UNLOCK
+══════════════════════════════════════════ */
+function initSwipes(){
+  const ls = document.getElementById('ls');
+  let sy=0;
+  ls.addEventListener('mousedown',e=>{sy=e.clientY;});
+  ls.addEventListener('mouseup',e=>{if(sy-e.clientY>40) showPC();});
+  ls.addEventListener('touchstart',e=>{sy=e.touches[0].clientY;},{passive:true});
+  ls.addEventListener('touchend',e=>{if(sy-e.changedTouches[0].clientY>40) showPC();},{passive:true});
+  // Swipe from right edge = CC, from top = NC
+  document.getElementById('scr').addEventListener('touchstart',e=>{sy=e.touches[0].clientY;},{passive:true});
+  document.getElementById('scr').addEventListener('touchend',e=>{
+    const dy=e.changedTouches[0].clientY-sy;
+    const dx=e.changedTouches[0].clientX;
+    if(!STATE.unlocked) return;
+    if(e.changedTouches[0].clientY<80&&dy>40) openNC();
+    if(dx>350&&dy>30) openCC();
+  },{passive:true});
+}
+function showPC(){document.getElementById('pc').classList.remove('h');}
+function ki(d){
+  if(STATE.pcCode.length>=6) return;
+  STATE.pcCode+=d;
+  updateDots();
+  if(STATE.pcCode.length===6) setTimeout(unlockPhone,400);
+}
+function kd(){STATE.pcCode=STATE.pcCode.slice(0,-1);updateDots();}
+function updateDots(){document.querySelectorAll('.pc-dot').forEach((d,i)=>d.classList.toggle('on',i<STATE.pcCode.length));}
+function unlockPhone(){
+  STATE.unlocked=true;
+  document.getElementById('ls').classList.add('gone');
+  document.getElementById('pc').classList.add('h');
+  document.getElementById('home').classList.remove('h');
+  STATE.pcCode='';updateDots();
+}
+function lockPhone(){
+  closeAllApps();
+  document.getElementById('home').classList.add('h');
+  document.getElementById('ls').classList.remove('gone');
+  STATE.unlocked=false;
+}
+function logout(){lockPhone();}
+
+/* ══════════════════════════════════════════
+   APP OPEN / CLOSE
+══════════════════════════════════════════ */
+function openApp(id){
+  const el=document.getElementById(id);
+  if(!el)return;
+  el.classList.remove('h');
+  el.classList.add('asc-open');
+  setTimeout(()=>el.classList.remove('asc-open'),350);
+  document.getElementById('home').classList.add('h');
+}
+function closeApp(id){
+  document.getElementById(id).classList.add('h');
+  const open=document.querySelectorAll('.asc:not(.h)').length;
+  if(!open) document.getElementById('home').classList.remove('h');
+}
+function closeAllApps(){document.querySelectorAll('.asc').forEach(a=>a.classList.add('h'));}
+function goHome(){
+  closeAllApps();closeCC();closeNC();
+  if(STATE.unlocked) document.getElementById('home').classList.remove('h');
+}
+
+/* ══════════════════════════════════════════
+   CONTROL CENTER
+══════════════════════════════════════════ */
+function openCC(){document.getElementById('cc').classList.add('open');}
+function closeCC(){document.getElementById('cc').classList.remove('open');}
+function ccT(el){el.classList.toggle('on');}
+function ccFlash(el){el.classList.toggle('on');}
+function setBright(v){
+  STATE.brightness=v;
+  document.getElementById('scr').style.filter=`brightness(${v}%) saturate(${STATE.darkMode?80:100}%)`;
+  LS_SET('bright',v);
+}
+
+/* ══════════════════════════════════════════
+   NOTIFICATION CENTER
+══════════════════════════════════════════ */
+function openNC(){document.getElementById('nc').classList.add('open');}
+function closeNC(){document.getElementById('nc').classList.remove('open');}
+
+/* ══════════════════════════════════════════
+   CLOCK & STATUS BAR
+══════════════════════════════════════════ */
+const DAYS=['Chủ Nhật','Thứ Hai','Thứ Ba','Thứ Tư','Thứ Năm','Thứ Sáu','Thứ Bảy'];
+const MONTHS_VI=['tháng 1','tháng 2','tháng 3','tháng 4','tháng 5','tháng 6','tháng 7','tháng 8','tháng 9','tháng 10','tháng 11','tháng 12'];
+const MONTHS_SHORT=['Tháng 1','Tháng 2','Tháng 3','Tháng 4','Tháng 5','Tháng 6','Tháng 7','Tháng 8','Tháng 9','Tháng 10','Tháng 11','Tháng 12'];
+
+function startClock(){
+  function tick(){
+    const n=new Date();
+    const hh=String(n.getHours()).padStart(2,'0');
+    const mm=String(n.getMinutes()).padStart(2,'0');
+    const ss=String(n.getSeconds()).padStart(2,'0');
+    const hm=`${hh}:${mm}`;
+    const hms=`${hh}:${mm}:${ss}`;
+    const ds=`${DAYS[n.getDay()]}, ${n.getDate()} ${MONTHS_VI[n.getMonth()]}`;
+    // Status bar
+    document.getElementById('sb-t').textContent=hm;
+    // Lock
+    document.getElementById('ls-h').textContent=hm;
+    document.getElementById('ls-d').textContent=ds;
+    // NC date
+    document.getElementById('nc-d').textContent=n.getDate();
+    document.getElementById('nc-day').textContent=`${DAYS[n.getDay()]}, ${MONTHS_VI[n.getMonth()]}`;
+    // Clock app
+    const cb=document.getElementById('clk-big');if(cb)cb.textContent=hms;
+    const cd=document.getElementById('clk-date');if(cd)cd.textContent=ds;
+    // Hands
+    const hD=(n.getHours()%12)*30+n.getMinutes()*.5;
+    const mD=n.getMinutes()*6+n.getSeconds()*.1;
+    const sD=n.getSeconds()*6;
+    const hH=document.getElementById('hnd-h');if(hH)hH.style.transform=`translateX(-50%) rotate(${hD}deg)`;
+    const mH=document.getElementById('hnd-m');if(mH)mH.style.transform=`translateX(-50%) rotate(${mD}deg)`;
+    const sH=document.getElementById('hnd-s');if(sH)sH.style.transform=`translateX(-50%) rotate(${sD}deg)`;
+    // World clocks
+    const base=n.getTime();
+    function wct(offset){const d=new Date(base+offset*3600000);return String(d.getUTCHours()).padStart(2,'0')+':'+String(d.getUTCMinutes()).padStart(2,'0');}
+    const ltz=n.getTimezoneOffset()/60;
+    const hcm=document.getElementById('wc-hcm');if(hcm)hcm.textContent=hm;
+    const tok=document.getElementById('wc-tok');if(tok)tok.textContent=wct(9+ltz);
+    const lon=document.getElementById('wc-lon');if(lon)lon.textContent=wct(1+ltz);
+    const ny=document.getElementById('wc-ny');if(ny)ny.textContent=wct(-4+ltz);
+    // Music progress
+    if(musPlaying){
+      const pct=((base/1000)%SONGS[musIdx].durSec)/SONGS[musIdx].durSec*100;
+      const mf=document.getElementById('mus-fill');if(mf)mf.style.width=pct+'%';
+      const mc=document.getElementById('mus-cur');if(mc){const s=Math.floor(pct/100*SONGS[musIdx].durSec);mc.textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0');}
+    }
+    // Steps sim
+    const steps=document.getElementById('fit-steps');
+    if(steps) steps.textContent=(7800+Math.floor(n.getSeconds()*0.5)).toLocaleString('vi-VN');
+  }
+  tick();setInterval(tick,1000);
+}
+
+/* ══════════════════════════════════════════
+   BATTERY
+══════════════════════════════════════════ */
+function initBattery(){
+  function set(pct,charging){
+    document.getElementById('bat-t').textContent=Math.round(pct)+'%';
+    const f=document.getElementById('bat-f');
+    f.style.width=Math.round(pct)+'%';
+    f.className='bat-fill'+(pct<=20?' low':pct<=40?' mid':'');
+  }
+  if(navigator.getBattery){
+    navigator.getBattery().then(b=>{
+      const upd=()=>set(b.level*100,b.charging);
+      upd();b.addEventListener('levelchange',upd);b.addEventListener('chargingchange',upd);
+    });
+  } else { set(82,false); }
+}
+
+/* ══════════════════════════════════════════
+   SETTINGS — apply all
+══════════════════════════════════════════ */
+function applySettings(){
+  setBright(STATE.brightness);
+  document.getElementById('scr').style.fontSize=STATE.fontSize+'px';
+}
+function applyDark(on){
+  STATE.darkMode=on;LS_SET('dark',on?'1':'0');
+  document.getElementById('scr').style.filter=`brightness(${STATE.brightness}%) saturate(${on?80:100}%)`;
+  document.getElementById('app-settings').style.background=on?'#1c1c1e':'#f2f2f7';
+  document.getElementById('st-body').style.background=on?'#1c1c1e':'#f2f2f7';
+  document.getElementById('st-title-lbl').style.color=on?'#fff':'#1c1c1e';
+}
+function stTog(el,key){
+  el.classList.toggle('off');
+  const on=!el.classList.contains('off');
+  if(key==='dark') applyDark(on);
+  if(key==='air'){STATE.airplaneMode=on;document.getElementById('sb-net').textContent=on?'✈️':'4G';}
+  if(key==='vib'){}
+  // sync CC
+  if(key==='dark'){const ccDnd=document.getElementById('cc-dnd');if(ccDnd)on?ccDnd.classList.add('on'):ccDnd.classList.remove('on');}
+}
+function setFontSize(d){
+  STATE.fontSize=Math.max(13,Math.min(22,STATE.fontSize+d));
+  document.getElementById('scr').style.fontSize=STATE.fontSize+'px';
+  LS_SET('fs',STATE.fontSize);
+}
+
+/* ══════════════════════════════════════════
+   MESSAGES — AI chat
+══════════════════════════════════════════ */
+const CONTACTS = [
+  {id:'me',   name:'Mẹ 👩',         av:'M', color:'#ff9500', persona:'me'},
+  {id:'ba',   name:'Bố 👨',          av:'B', color:'#34c759', persona:'ba'},
+  {id:'anh',  name:'Minh Anh ❤️',    av:'A', color:'#ff2d55', persona:'anh'},
+  {id:'nhom', name:'Nhóm Bạn Thân 🔥',av:'N', color:'#5856d6', persona:'nhom'},
+  {id:'huy',  name:'Huy 🏀',          av:'H', color:'#007aff', persona:'huy'},
+  {id:'linh', name:'Linh 🌸',          av:'L', color:'#af52de', persona:'linh'},
+];
+
+// Large AI response bank — context-aware
+const AI_RESPONSES = {
+  me: [
+    // greetings
+    ['xin chào|hi|alo|hello','Con gọi mẹ hả? Mẹ đang nấu ăn nè con 🍲'],
+    ['ăn cơm|cơm|ăn chưa','Mẹ nấu canh chua cá lóc với kho quẹt nè, ngon lắm 😋 Con về ăn không?'],
+    ['khoẻ không|khoẻ','Mẹ khoẻ con ơi, hỏi vậy mẹ thương lắm ❤️ Con khoẻ không?'],
+    ['yêu mẹ|thương mẹ','Mẹ cũng yêu con nhiều lắm 🥺❤️ Con là niềm tự hào của mẹ đó'],
+    ['tiền|gửi tiền','Mẹ gửi rồi nha con, nhớ ăn uống đầy đủ đừng để đói nha 💰'],
+    ['học|trường|bài','Con học hành ra sao rồi? Nhớ chăm chỉ nha, tương lai mình mà 📚'],
+    ['về nhà|về','Mẹ chờ con về ăn cơm nha ❤️ Nhớ báo giờ về để mẹ nấu thêm'],
+    ['mệt|buồn|stress','Mẹ hiểu, cuộc sống không dễ đâu con. Nếu mệt thì nghỉ ngơi đi, con là quan trọng nhất 💕'],
+    ['','Mẹ hiểu con ơi 😊 Có gì cần mẹ không?'],
+  ],
+  ba: [
+    ['xin chào|hi|alo','Bố nghe, con gọi có việc gì không?'],
+    ['học|trường','Học hành tốt không con? Ráng lên nha, sau này mới có tương lai'],
+    ['tiền','Bố gửi thêm cho rồi. Nhớ tiêu dè sẻn nha'],
+    ['khoẻ','Bố khoẻ. Con khoẻ không? Ăn uống đầy đủ chưa?'],
+    ['yêu bố|thương bố','Con nói vậy bố vui lắm. Bố luôn tự hào về con ❤️'],
+    ['','Bố đây, có gì không con?'],
+  ],
+  anh: [
+    ['yêu|thương|nhớ','Anh cũng nhớ em nhiều lắm 😍❤️ Tối nay mình gặp nhau nha?'],
+    ['ăn|cơm|đói','Tối nay mình đi ăn phở Hà Nội nhé? Hay em thích ăn gì? 🍜'],
+    ['đẹp|xinh','Em luôn đẹp nhất trong mắt anh 😊❤️'],
+    ['buồn|khóc|mệt','Ơ sao vậy em? Kể anh nghe đi, anh ở đây nè 🤗'],
+    ['hôm nay|có gì|làm gì','Hôm nay anh bận tí, nhưng tối rảnh rồi mình gặp nhau nha 😊'],
+    ['giận|tức','Đừng giận anh nha em 🥺 Anh xin lỗi...'],
+    ['','Dạ anh đây 😊 Em có gì không?'],
+  ],
+  nhom: [
+    ['đi đâu|đi chơi|đi','Đi đi đi!!! 🙌 Cuối tuần này free không mọi người?'],
+    ['ăn|đói|bụng','Đi ăn bún bò nha mọi người!!! Tui đang đói rồi 😂🍜'],
+    ['game|chơi game','Tối nay rank không mọi người? Tui đang solo rank chán lắm 🎮'],
+    ['ảnh|hình','WOW đẹp quá 😍🔥 Chụp ở đâu vậy??'],
+    ['buồn|chán','Chán thì đi hát karaoke thôi 🎤🎵 Mọi người gom team đi!!!'],
+    ['','Ơ có gì vui kể nghe đii 😄'],
+      ]
+};
+
+// Hàm lấy phản hồi AI theo context
+function getAIResponse(type, message) {
+  const responses = AI_RESPONSES[type];
+  if (!responses) return "Không hiểu bạn đang nói với ai 😅";
+
+  message = message.toLowerCase();
+
+  for (let [pattern, reply] of responses) {
+    if (pattern === '') return reply;
+
+    const regex = new RegExp(pattern);
+    if (regex.test(message)) {
+      return reply;
+    }
+  }
+
+  return "Ờ... nói gì khó hiểu vậy 😅";
+}
+
+// Ví dụ dùng
+function chat(type, message) {
+  const reply = getAIResponse(type, message);
+  console.log(type.toUpperCase() + ": " + reply);
+}
+
+// Test thử
+chat('me', 'con đói rồi');
+chat('ba', 'con cần tiền');
+chat('anh', 'em nhớ anh');
+chat('nhom', 'đi ăn không');
